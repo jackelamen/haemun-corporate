@@ -6,7 +6,7 @@ Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deplo
 
 - `index.html`: home page (`/`).
 - `about.html`: About Us (`/about`), adapted from the About page on haemun.com.
-- `ceo-message.html`: CEO Message (`/ceo-message`; `/letter` redirects here). The letter text is a placeholder and carries a "Draft for review" tag; replace both before launch.
+- `ceo-message.html`: CEO Message (`/ceo-message`; `/letter` redirects here). It starts on white with a solid header (`body.light-top`), no blue page header. The letter text is a placeholder and carries a "Draft for review" tag; replace both before launch.
 - `assets/site.css`: shared styles for all three pages.
 - `assets/jungwoo-song.jpg`: CEO portrait, shown in a circular crop.
 - `assets/og.jpg`: link-preview image (1200x630), drawn from the same sea-gate motif. Its URL in `index.html` is absolute; update it when the custom domain is live.

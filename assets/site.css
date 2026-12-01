@@ -296,7 +296,7 @@ footer a:hover{color:var(--sea);text-decoration:underline}
 
 /* Letter */
 .letter-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(40px,7vw,112px);align-items:start}
-.author{position:sticky;top:110px;text-align:left}
+.author{position:sticky;top:110px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .portrait{width:220px;height:220px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--white),0 0 0 7px var(--sea-soft),0 24px 48px -20px rgba(17,26,72,.45)}
 .author .who{margin-top:28px;font-size:20px;font-weight:500}
 .author .role{color:var(--muted);font-size:15px}
@@ -304,7 +304,7 @@ footer a:hover{color:var(--sea);text-decoration:underline}
 .letter{max-width:64ch}
 .letter p{font-size:clamp(18px,1.45vw,20px);line-height:1.7;color:var(--ink-2);margin-bottom:1.15em}
 .letter .salutation{color:var(--ink);font-weight:500}
-.letter .kr{font-family:var(--kr)}
+.letter .kr{font-family:var(--kr);white-space:nowrap}
 .signoff{margin-top:40px}
 .signoff .regards{color:var(--ink-2);font-size:19px}
 .signature{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(64px,7vw,88px);line-height:1;color:var(--sea);margin:26px 0 14px -4px;transform:rotate(-4deg);transform-origin:left center}
@@ -318,9 +318,8 @@ footer a:hover{color:var(--sea);text-decoration:underline}
 }
 @media (max-width:820px){
   .two-col,.letter-grid,.work{grid-template-columns:1fr}
-  .author{position:static;display:flex;gap:22px;align-items:center}
-  .portrait{width:120px;height:120px}
-  .author .who{margin-top:0}
+  .author{position:static}
+  .portrait{width:160px;height:160px}
   .cats li{grid-template-columns:1fr;gap:4px}
   .name-grid{grid-template-columns:1fr;gap:8px}
   .op{line-height:1}
@@ -331,3 +330,10 @@ footer a:hover{color:var(--sea);text-decoration:underline}
   .facts dt{border-bottom:0;padding-bottom:0}
   .band{height:80px}
 }
+
+/* Pages that start on white (CEO Message): solid header from the top */
+.light-top .nav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.light-top .nav .btn-ink{background:var(--ink);color:#fff}
+.letter-page{padding-top:clamp(120px,14vw,168px)}
+.letter-head{margin-bottom:clamp(48px,6vw,80px)}
+.letter-head h1{font-size:clamp(40px,5vw,72px);line-height:1.05;letter-spacing:-.025em}
