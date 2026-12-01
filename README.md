@@ -17,7 +17,7 @@ Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deplo
 
 ## Sea-gate motif
 
-The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly in light blue so it reads as background like the waves. The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines, and the inner-page headers use the same wave rows, through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
+The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly in light blue so it reads as background like the waves. The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars. Behind and around the gate are more layers in the same line style: two ranges of distant mountains, the two rock formations from the logo (taken from the emblem vector), and a few gulls. Each layer is a `g.plx` with a `data-depth`; a small script moves each layer by its depth on scroll and, on desktop, with the pointer. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines, and the inner-page headers use the same wave rows, through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
 
 ## Header logo
 
@@ -43,4 +43,4 @@ Do not add a colour without giving it one of these jobs.
 
 ## Motion
 
-The hero animates on load (text rises, the gate fades up, the wave lines draw in). After that, the only ongoing motion is a slow horizontal drift of the wave rows (22 to 34 seconds per cycle, alternating directions). Both stop for visitors who have reduced motion turned on. Keep it that way: no scroll-triggered effects elsewhere.
+The hero animates on load (text rises, the gate fades up, the wave lines draw in). After that, the ongoing motion is a slow horizontal drift of the wave rows (22 to 34 seconds per cycle, alternating directions), gulls gliding and flapping slowly, and the scroll and pointer parallax of the hero layers. Both stop for visitors who have reduced motion turned on. Keep it that way: no scroll-triggered effects elsewhere.

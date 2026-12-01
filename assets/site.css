@@ -86,6 +86,13 @@ h3{font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .sg-waves path{stroke-dasharray:10000;stroke-dashoffset:10000;animation:draw 2.6s cubic-bezier(.3,.6,.2,1) calc(.3s + var(--d,0s)) forwards,drift var(--t,26s) linear infinite}
 .sg-gate{opacity:0;transform:translateY(12px);animation:gatein 1.8s cubic-bezier(.2,.7,.2,1) .35s forwards}
 .sg-glow{opacity:0;animation:fade 2s ease .9s forwards}
+.plx{will-change:transform}
+.sg-isles,.sg-rocks,.sg-birds{opacity:0;animation:fade 2.4s ease forwards}
+.sg-isles{animation-delay:.5s}.sg-rocks{animation-delay:.7s}
+.sg-birds{animation:fade 2s ease 1.4s forwards,glide 16s ease-in-out 1.4s infinite alternate}
+.bird{transform-box:fill-box;transform-origin:center;animation:flap 2.8s ease-in-out var(--b,0s) infinite}
+@keyframes glide{to{transform:translate(36px,-10px)}}
+@keyframes flap{50%{transform:scaleY(.5)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes drift{to{transform:translateX(var(--l,150px))}}
 @keyframes gatein{to{opacity:1;transform:none}}
@@ -239,7 +246,7 @@ footer a:hover{color:var(--sea);text-decoration:underline}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}
   .sg-waves path{stroke-dashoffset:0}
-  .sg-gate,.sg-glow{opacity:1;transform:none}
+  .sg-gate,.sg-glow,.sg-isles,.sg-rocks,.sg-birds{opacity:1;transform:none}
 }
 
 /* ---------- Inner pages (about, letter) ---------- */
