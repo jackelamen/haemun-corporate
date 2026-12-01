@@ -403,3 +403,15 @@ html[lang="ko"] .page-head h1{max-width:20ch}
   .lang{font-size:12px}
   .lang a{padding:5px 8px}
 }
+
+/* Seal never wraps; Korean hero headline sized so the seal fits its column at every width */
+.seal{white-space:nowrap}
+html[lang="ko"] .hero h1{font-size:clamp(34px,4.6vw,68px)}
+/* About: 해 + 문 = SEA as three even columns on medium screens, one column on phones */
+@media (max-width:1000px){
+  .name-grid{grid-template-columns:repeat(3,1fr)}
+  .name-grid .op{display:none}
+}
+@media (max-width:820px){
+  .name-grid{grid-template-columns:1fr}
+}

@@ -215,7 +215,7 @@ T = {
 }
 # whole-fragment replacements applied to raw HTML before node translation
 RAW = [
- ('Launch your Korean brand in Singapore <span class="seal">at full price.</span>','한국 브랜드의 싱가포르 진출,<br><span class="seal">정가로 시작하세요.</span>'),
+ ('Launch your Korean brand in Singapore <span class="seal">at full price.</span>','한국 브랜드의<br>싱가포르 진출,<br><span class="seal">정가로 시작하세요.</span>'),
  ('Customers read <b>value</b>','고객이 느끼는 것: <b>가치</b>'),
  ('Customers read <b>cheap</b>','고객이 느끼는 것: <b>저렴함</b>'),
  ('A gate to <span class="accent">SEA</span>.','<span class="accent">SEA</span>, 동남아시아로 가는 문.'),
