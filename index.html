@@ -374,20 +374,21 @@
   t.addEventListener('click',function(){var o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Close':'Menu'});
   document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',close)});
   document.getElementById('yr').textContent=new Date().getFullYear();
-  // Hero parallax: each sea-gate layer moves at its own depth on scroll and, on desktop, with the pointer.
+  // Hero parallax: on desktop, each sea-gate layer drifts with the pointer by its own depth.
+  // Scrolling moves the hero as one piece, so the scene never compresses.
   var layers=[].slice.call(document.querySelectorAll('.seagate .plx'));
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(layers.length&&!still){
-    var mx=0,raf=0;
-    function apply(){
-      raf=0;var y=Math.min(window.scrollY,window.innerHeight*1.2);
-      layers.forEach(function(l){var d=+l.getAttribute('data-depth');l.style.transform='translate('+(mx*d*-60).toFixed(1)+'px,'+(y*d*0.6).toFixed(1)+'px)'});
+  var fine=window.matchMedia('(pointer: fine)').matches;
+  if(layers.length&&!still&&fine){
+    var tx=0,ty=0,cx=0,cy=0,raf=0;
+    function step(){
+      cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+      layers.forEach(function(l){var d=+l.getAttribute('data-depth');l.style.transform='translate('+(cx*d*-70).toFixed(2)+'px,'+(cy*d*-18).toFixed(2)+'px)'});
+      raf=(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)?requestAnimationFrame(step):0;
     }
-    function req(){if(!raf)raf=requestAnimationFrame(apply)}
-    window.addEventListener('scroll',req,{passive:true});
-    if(window.matchMedia('(pointer: fine)').matches){
-      document.querySelector('.hero').addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth-.5;req()});
-    }
+    var heroEl=document.querySelector('.hero');
+    heroEl.addEventListener('mousemove',function(e){tx=e.clientX/window.innerWidth-.5;ty=e.clientY/window.innerHeight-.5;if(!raf)raf=requestAnimationFrame(step)});
+    heroEl.addEventListener('mouseleave',function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(step)});
   }
 })();
 </script>
