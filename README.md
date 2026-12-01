@@ -1,10 +1,13 @@
 # Haemun corporate site
 
-Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys every push to `main`.
+Static six-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys every push to `main`.
 
 ## Files
 
-- `index.html`: home page (`/`).
+- `index.html`: home page (`/`). Kept short: hero, what we do with links to the inner pages, three headline numbers, a note from the CEO, and a call to action.
+- `approach.html`: Approach (`/approach`): why full price, case studies and statistics, the platform, and why Singapore.
+- `services.html`: Services (`/services`): the five stages with their engagements, and the retailers we pitch to.
+- `contact.html`: Contact (`/contact`). Every "Book a discovery meeting" button links here.
 - `about.html`: About Us (`/about`), adapted from the About page on haemun.com.
 - `ceo-message.html`: CEO Message (`/ceo-message`; `/letter` redirects here). It starts on white with a solid header (`body.light-top`), no blue page header. The letter text is a placeholder and carries a "Draft for review" tag; replace both before launch.
 - `assets/site.css`: shared styles for all three pages.
@@ -18,6 +21,10 @@ Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deplo
 ## Sea-gate motif
 
 The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly in light blue so it reads as background like the waves. The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars. Behind and around the gate are more layers in the same line style: two ranges of distant mountains and a few gulls. Each layer is a `g.plx` with a `data-depth`; on desktop a small script eases each layer sideways (and slightly up and down) with the pointer, by its depth. There is no scroll parallax: scrolling moves the hero as one piece. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines, and the inner-page headers use the same wave rows, through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
+
+## Shared markup
+
+There is no build step, so the header (`header.nav`), footer and closing script are repeated in every page. Change them in all six files together.
 
 ## Header logo
 
