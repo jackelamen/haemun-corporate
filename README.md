@@ -12,7 +12,7 @@ Static one-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys
 
 ## Sea-gate motif
 
-The hero visual is an inline SVG in `index.html` (`svg.seagate`), not an image: a tall arch, a soft light rising at the horizon, and wave lines that glow brighter inside the arch. The contact section reuses the outer wave lines through `<use href="#sg-lines">`. The illustrated gate artwork from the sales deck is not used on the website.
+The hero visual is an inline SVG in `index.html` (`svg.seagate`). The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars, with a soft light at the horizon. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
 
 ## Type
 
@@ -34,4 +34,4 @@ Do not add a colour without giving it one of these jobs.
 
 ## Motion
 
-Only the hero animates on load (text rises, the arch and wave lines draw in, the light fades up). Keep it that way: no scroll-triggered effects elsewhere.
+The hero animates on load (text rises, the gate fades up, the wave lines draw in, the light fades up). After that, the only ongoing motion is a slow horizontal drift of the wave rows (22 to 34 seconds per cycle, alternating directions). Both stop for visitors who have reduced motion turned on. Keep it that way: no scroll-triggered effects elsewhere.
