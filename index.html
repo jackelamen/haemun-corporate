@@ -13,8 +13,11 @@
 <link rel="icon" href="assets/haemun-emblem.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=e7c5d894">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://haemun-corporate.vercel.app/">
+<link rel="alternate" hreflang="ko" href="https://haemun-corporate.vercel.app/ko">
+<link rel="alternate" hreflang="x-default" href="https://haemun-corporate.vercel.app/">
+<link rel="stylesheet" href="assets/site.css?v=c829317d">
 </head>
 <body class="home">
 
@@ -29,8 +32,11 @@
         <li><a href="/ceo-message">CEO Message</a></li>
       </ul>
     </nav>
-    <a href="/contact" class="btn btn-ink">Book a discovery meeting</a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/ko" hreflang="ko" lang="ko" data-lang="ko">한국어</a></div>
+      <a href="/contact" class="btn btn-ink">Book a discovery meeting</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
   </div>
 </header>
 
@@ -240,6 +246,7 @@
   t.addEventListener('click',function(){var o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Close':'Menu'});
   document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',close)});
   document.getElementById('yr').textContent=new Date().getFullYear();
+  document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){document.cookie='lang='+a.getAttribute('data-lang')+';path=/;max-age=31536000;samesite=lax'})});
   // Hero parallax: on desktop, each sea-gate layer drifts with the pointer by its own depth.
   // Scrolling moves the hero as one piece, so the scene never compresses.
   var layers=[].slice.call(document.querySelectorAll('.seagate .plx'));
