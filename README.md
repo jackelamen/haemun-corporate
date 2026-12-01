@@ -5,8 +5,8 @@ Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deplo
 ## Files
 
 - `index.html`: home page (`/`).
-- `about.html`: About Haemun (`/about`), adapted from the About page on haemun.com.
-- `letter.html`: letter from the CEO (`/letter`). The letter text is a placeholder and carries a "Draft for review" tag; replace both before launch.
+- `about.html`: About Us (`/about`), adapted from the About page on haemun.com.
+- `ceo-message.html`: CEO Message (`/ceo-message`; `/letter` redirects here). The letter text is a placeholder and carries a "Draft for review" tag; replace both before launch.
 - `assets/site.css`: shared styles for all three pages.
 - `assets/jungwoo-song.jpg`: CEO portrait, shown in a circular crop.
 - `assets/og.jpg`: link-preview image (1200x630), drawn from the same sea-gate motif. Its URL in `index.html` is absolute; update it when the custom domain is live.
@@ -20,7 +20,7 @@ The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly 
 
 ## Header logo
 
-On the home page the round emblem sits large in the hero, so the header logo stays hidden until the hero has scrolled out of view (`.home .nav.past`). On the inner pages the header logo is always visible.
+On the home page the round emblem sits large in the hero, so the header logo stays hidden until that emblem has scrolled up behind the header (`.home .nav.past`). On the inner pages the header logo is always visible.
 
 ## Type
 

@@ -23,10 +23,10 @@
     <a href="/" class="brand" aria-label="Haemun home"><img src="assets/haemun-emblem.svg" alt=""><span>HAEMUN</span></a>
     <nav aria-label="Primary">
       <ul id="menu">
-        <li><a href="#problem">Why full price</a></li>
-        <li><a href="#path">Path to retail</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/letter">CEO letter</a></li>
+        <li><a href="#problem">Approach</a></li>
+        <li><a href="#path">Services</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/ceo-message">CEO Message</a></li>
       </ul>
     </nav>
     <a href="#contact" class="btn btn-ink">Book a discovery meeting</a>
@@ -116,7 +116,7 @@
   <div class="wrap">
     <div class="problem-top">
       <div>
-        <div class="label">Why full price</div>
+        <div class="label">Our approach</div>
         <h2>A discount launch sets your price for years.</h2>
         <p class="lede">Singapore's largest marketplaces compete on vouchers, flash sales and countdown timers. A new brand that launches there teaches its first customers to wait for a deal. Distributors and retailers then can't sell it at full price with a healthy margin.</p>
       </div>
@@ -211,7 +211,7 @@
 
 <section class="section path" id="path">
   <div class="wrap">
-    <div class="label">Path to retail</div>
+    <div class="label">Services</div>
     <h2>From first sale to store shelf, in five stages.</h2>
     <p class="lede" style="margin-top:28px">Retail buyers ask what sells, at what price, to whom, and whether those customers come back. Each stage answers part of that. You can start at whichever stage fits where your brand is today.</p>
 
@@ -316,8 +316,8 @@
   <div class="wrap">
     <div class="foot">
       <div><img src="assets/haemun-logo-full.svg" alt="Haemun Pte. Ltd."></div>
-      <div><h4>Company</h4><ul><li><a href="/about">About Haemun</a></li><li><a href="/letter">Letter from our CEO</a></li><li><a href="https://www.haemun.com">Shop at haemun.com</a></li></ul></div>
-      <div><h4>Work with us</h4><ul><li><a href="/#problem">Why full price</a></li><li><a href="/#path">Path to retail</a></li><li><a href="/#contact">Book a discovery meeting</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About Us</a></li><li><a href="/ceo-message">CEO Message</a></li><li><a href="https://www.haemun.com">Shop at haemun.com</a></li></ul></div>
+      <div><h4>Work with us</h4><ul><li><a href="/#problem">Our approach</a></li><li><a href="/#path">Services</a></li><li><a href="/#contact">Book a discovery meeting</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:hello@haemun.com">hello@haemun.com</a></li><li>51 Goldhill Plaza, #07-07<br>Singapore 308900</li></ul></div>
     </div>
     <div class="foot-bottom">
@@ -330,10 +330,10 @@
 <script>
 (function(){
   var nav=document.getElementById('nav'),t=document.getElementById('menuToggle');
-  var hero=document.querySelector('.hero');
+  var heroLogo=document.querySelector('.hero-logo');
   function solid(){
     nav.classList.toggle('solid',window.scrollY>40);
-    if(hero)nav.classList.toggle('past',hero.getBoundingClientRect().bottom<nav.offsetHeight);
+    if(heroLogo)nav.classList.toggle('past',heroLogo.getBoundingClientRect().bottom<nav.offsetHeight);
   }
   solid();window.addEventListener('scroll',solid,{passive:true});
   function close(){nav.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='Menu'}
