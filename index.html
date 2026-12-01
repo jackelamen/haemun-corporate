@@ -77,7 +77,7 @@ h3{font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .menu-toggle{display:none;background:none;border:0;color:inherit;font:500 15px var(--sans);cursor:pointer;padding:8px 0}
 
 /* Hero: the one orchestrated motion moment on the page.
-   Text sits on solid deep blue; the artwork shows through a gate-shaped arch below it. */
+   Text sits on solid deep blue; an abstract sea gate (arch, light, waves) is drawn in SVG below it. */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--deep);color:#fff;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 18% 20%,rgba(112,142,217,.22),transparent 70%),radial-gradient(50% 40% at 85% 10%,rgba(210,42,32,.10),transparent 70%)}
 .hero-copy{padding-top:clamp(112px,15vh,150px);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
@@ -91,12 +91,14 @@ h3{font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .btn-ink{background:var(--ink);color:#fff}
 .text-link{font-size:15px;font-weight:500;color:#fff;text-underline-offset:5px}
 .text-link:hover{text-decoration-thickness:2px}
-.gate{flex:1;display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(36px,6vh,64px);min-height:300px}
-.gate-window{position:relative;width:min(1240px,calc(100% - 2*var(--gutter)));height:100%;min-height:300px;border-radius:50% 50% 0 0 / 46% 46% 0 0;overflow:hidden;box-shadow:0 -1px 0 rgba(255,255,255,.18),0 -30px 80px -20px rgba(112,142,217,.35)}
-.gate-window img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.12) translateY(3%);animation:settle 2.6s cubic-bezier(.2,.7,.2,1) .2s forwards}
-@keyframes settle{to{transform:scale(1) translateY(0)}}
-.gate-caption{position:absolute;right:var(--gutter);bottom:18px;font-size:13px;color:rgba(255,255,255,.85);background:rgba(17,26,72,.55);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
-.gate-caption span{font-family:var(--kr)}
+.horizon{flex:1;min-height:280px;margin-top:clamp(24px,4vh,48px);position:relative}
+.seagate{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seagate path{stroke-dasharray:3200;stroke-dashoffset:3200;animation:draw 2.6s cubic-bezier(.3,.6,.2,1) forwards;animation-delay:calc(.3s + var(--d,0s))}
+.sg-frame path{stroke-dasharray:1600;stroke-dashoffset:1600;animation-duration:2.2s}
+.seagate .sg-glow{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fade 2s ease .6s forwards}
+.sg-moon{opacity:0;animation:fade 2.4s ease .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
 .rise{opacity:0;transform:translateY(20px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
 .rise.t2{animation-delay:.25s}.rise.t3{animation-delay:.45s}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -184,8 +186,9 @@ h3{font-weight:500;letter-spacing:-.01em;line-height:1.25}
 
 /* Contact */
 .contact{position:relative;color:#fff;background:var(--sea);overflow:hidden}
-.contact-art{position:absolute;inset:0;background:url(assets/hero.jpg) center 82%/cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;opacity:.28}
-.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,45,120,.96) 0%,rgba(31,45,120,.75) 55%,rgba(31,45,120,.35) 100%)}
+.contact-art{position:absolute;left:0;right:0;bottom:0;height:75%;opacity:.55}
+.contact-art svg{width:100%;height:100%;display:block}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,45,120,.92) 0%,rgba(31,45,120,.6) 50%,rgba(31,45,120,0) 100%)}
 .contact .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px);align-items:end}
 .contact .label{color:#c6cdf0}
 .contact .lede{color:#e0e4f5;margin:24px 0 32px}
@@ -220,8 +223,7 @@ footer a:hover{color:var(--sea);text-decoration:underline}
     .nav.open ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--white);padding:8px var(--gutter) 28px;gap:18px;font-size:18px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
   .hero{min-height:0}
   .hero-copy{padding-top:104px}
-  .gate{flex:none;min-height:0;margin-top:40px}
-  .gate-window{height:56vw;min-height:240px;border-radius:50% 50% 0 0 / 40% 40% 0 0}
+  .horizon{flex:none;height:260px;margin-top:8px}
   .hero-copy,.problem-top,.retail-grid,.contact .wrap{grid-template-columns:1fr}
   .hero-copy{gap:20px}
   .rules{grid-template-columns:1fr;gap:28px}
@@ -243,7 +245,8 @@ footer a:hover{color:var(--sea);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}
-  .gate-window img{transform:none}
+  .seagate path{stroke-dashoffset:0}
+  .seagate .sg-glow,.sg-moon{opacity:1}
 }
 </style>
 </head>
@@ -281,11 +284,57 @@ footer a:hover{color:var(--sea);text-decoration:underline}
       </div>
     </div>
   </div>
-  <div class="gate rise t3">
-    <div class="gate-window">
-      <img src="assets/hero.jpg" alt="Woodblock-style illustration of a red and gold gate marked 해문 above ocean waves breaking between rocky islands." fetchpriority="high">
-      <div class="gate-caption"><span lang="ko">해문</span> means sea gate</div>
-    </div>
+  <div class="horizon">
+<svg class="seagate" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sg-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#708ed9" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#708ed9" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#708ed9" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sg-moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sg-clip"><path d="M550 420 V320 A170 170 0 0 1 890 320 V420 Z"/></clipPath>
+  </defs>
+  <path class="sg-glow" d="M550 420 V320 A170 170 0 0 1 890 320 V420 Z" fill="url(#sg-light)"/>
+  <circle class="sg-moon" cx="720" cy="238" r="78" fill="url(#sg-moon)"/>
+  <g id="sg-lines" class="sg-waves" fill="none" stroke="#708ed9" stroke-width="1.4">
+    <path d="M-150 236.0 Q-112.5 232.0 -75.0 236.0 T0.0 236.0 T75.0 236.0 T150.0 236.0 T225.0 236.0 T300.0 236.0 T375.0 236.0 T450.0 236.0 T525.0 236.0 T600.0 236.0 T675.0 236.0 T750.0 236.0 T825.0 236.0 T900.0 236.0 T975.0 236.0 T1050.0 236.0 T1125.0 236.0 T1200.0 236.0 T1275.0 236.0 T1350.0 236.0 T1425.0 236.0 T1500.0 236.0 T1575.0 236.0 T1650.0 236.0" stroke-opacity="0.18" style="--d:0.00s"/>
+    <path d="M-160 251.0 Q-120.0 246.1 -80.0 251.0 T0.0 251.0 T80.0 251.0 T160.0 251.0 T240.0 251.0 T320.0 251.0 T400.0 251.0 T480.0 251.0 T560.0 251.0 T640.0 251.0 T720.0 251.0 T800.0 251.0 T880.0 251.0 T960.0 251.0 T1040.0 251.0 T1120.0 251.0 T1200.0 251.0 T1280.0 251.0 T1360.0 251.0 T1440.0 251.0 T1520.0 251.0 T1600.0 251.0" stroke-opacity="0.22" style="--d:0.07s"/>
+    <path d="M-170 266.0 Q-127.5 260.2 -85.0 266.0 T0.0 266.0 T85.0 266.0 T170.0 266.0 T255.0 266.0 T340.0 266.0 T425.0 266.0 T510.0 266.0 T595.0 266.0 T680.0 266.0 T765.0 266.0 T850.0 266.0 T935.0 266.0 T1020.0 266.0 T1105.0 266.0 T1190.0 266.0 T1275.0 266.0 T1360.0 266.0 T1445.0 266.0 T1530.0 266.0 T1615.0 266.0" stroke-opacity="0.26" style="--d:0.14s"/>
+    <path d="M-180 281.0 Q-135.0 274.3 -90.0 281.0 T0.0 281.0 T90.0 281.0 T180.0 281.0 T270.0 281.0 T360.0 281.0 T450.0 281.0 T540.0 281.0 T630.0 281.0 T720.0 281.0 T810.0 281.0 T900.0 281.0 T990.0 281.0 T1080.0 281.0 T1170.0 281.0 T1260.0 281.0 T1350.0 281.0 T1440.0 281.0 T1530.0 281.0 T1620.0 281.0" stroke-opacity="0.30" style="--d:0.21s"/>
+    <path d="M-190 296.0 Q-142.5 288.4 -95.0 296.0 T0.0 296.0 T95.0 296.0 T190.0 296.0 T285.0 296.0 T380.0 296.0 T475.0 296.0 T570.0 296.0 T665.0 296.0 T760.0 296.0 T855.0 296.0 T950.0 296.0 T1045.0 296.0 T1140.0 296.0 T1235.0 296.0 T1330.0 296.0 T1425.0 296.0 T1520.0 296.0 T1615.0 296.0 T1710.0 296.0" stroke-opacity="0.34" style="--d:0.28s"/>
+    <path d="M-200 311.0 Q-150.0 302.5 -100.0 311.0 T0.0 311.0 T100.0 311.0 T200.0 311.0 T300.0 311.0 T400.0 311.0 T500.0 311.0 T600.0 311.0 T700.0 311.0 T800.0 311.0 T900.0 311.0 T1000.0 311.0 T1100.0 311.0 T1200.0 311.0 T1300.0 311.0 T1400.0 311.0 T1500.0 311.0 T1600.0 311.0 T1700.0 311.0" stroke-opacity="0.38" style="--d:0.35s"/>
+    <path d="M-210 326.0 Q-157.5 316.6 -105.0 326.0 T0.0 326.0 T105.0 326.0 T210.0 326.0 T315.0 326.0 T420.0 326.0 T525.0 326.0 T630.0 326.0 T735.0 326.0 T840.0 326.0 T945.0 326.0 T1050.0 326.0 T1155.0 326.0 T1260.0 326.0 T1365.0 326.0 T1470.0 326.0 T1575.0 326.0 T1680.0 326.0" stroke-opacity="0.42" style="--d:0.42s"/>
+    <path d="M-220 341.0 Q-165.0 330.7 -110.0 341.0 T0.0 341.0 T110.0 341.0 T220.0 341.0 T330.0 341.0 T440.0 341.0 T550.0 341.0 T660.0 341.0 T770.0 341.0 T880.0 341.0 T990.0 341.0 T1100.0 341.0 T1210.0 341.0 T1320.0 341.0 T1430.0 341.0 T1540.0 341.0 T1650.0 341.0 T1760.0 341.0" stroke-opacity="0.46" style="--d:0.49s"/>
+    <path d="M-230 356.0 Q-172.5 344.8 -115.0 356.0 T0.0 356.0 T115.0 356.0 T230.0 356.0 T345.0 356.0 T460.0 356.0 T575.0 356.0 T690.0 356.0 T805.0 356.0 T920.0 356.0 T1035.0 356.0 T1150.0 356.0 T1265.0 356.0 T1380.0 356.0 T1495.0 356.0 T1610.0 356.0 T1725.0 356.0" stroke-opacity="0.50" style="--d:0.56s"/>
+    <path d="M-240 371.0 Q-180.0 358.9 -120.0 371.0 T0.0 371.0 T120.0 371.0 T240.0 371.0 T360.0 371.0 T480.0 371.0 T600.0 371.0 T720.0 371.0 T840.0 371.0 T960.0 371.0 T1080.0 371.0 T1200.0 371.0 T1320.0 371.0 T1440.0 371.0 T1560.0 371.0 T1680.0 371.0" stroke-opacity="0.54" style="--d:0.63s"/>
+    <path d="M-250 386.0 Q-187.5 373.0 -125.0 386.0 T0.0 386.0 T125.0 386.0 T250.0 386.0 T375.0 386.0 T500.0 386.0 T625.0 386.0 T750.0 386.0 T875.0 386.0 T1000.0 386.0 T1125.0 386.0 T1250.0 386.0 T1375.0 386.0 T1500.0 386.0 T1625.0 386.0 T1750.0 386.0" stroke-opacity="0.58" style="--d:0.70s"/>
+    <path d="M-260 401.0 Q-195.0 387.1 -130.0 401.0 T0.0 401.0 T130.0 401.0 T260.0 401.0 T390.0 401.0 T520.0 401.0 T650.0 401.0 T780.0 401.0 T910.0 401.0 T1040.0 401.0 T1170.0 401.0 T1300.0 401.0 T1430.0 401.0 T1560.0 401.0 T1690.0 401.0 T1820.0 401.0" stroke-opacity="0.62" style="--d:0.77s"/>
+  </g>
+  <g class="sg-waves sg-inside" clip-path="url(#sg-clip)" fill="none" stroke="#fff" stroke-width="1.6">
+    <path d="M-150 236.0 Q-112.5 232.0 -75.0 236.0 T0.0 236.0 T75.0 236.0 T150.0 236.0 T225.0 236.0 T300.0 236.0 T375.0 236.0 T450.0 236.0 T525.0 236.0 T600.0 236.0 T675.0 236.0 T750.0 236.0 T825.0 236.0 T900.0 236.0 T975.0 236.0 T1050.0 236.0 T1125.0 236.0 T1200.0 236.0 T1275.0 236.0 T1350.0 236.0 T1425.0 236.0 T1500.0 236.0 T1575.0 236.0 T1650.0 236.0" stroke-opacity="0.45" style="--d:0.00s"/>
+    <path d="M-160 251.0 Q-120.0 246.1 -80.0 251.0 T0.0 251.0 T80.0 251.0 T160.0 251.0 T240.0 251.0 T320.0 251.0 T400.0 251.0 T480.0 251.0 T560.0 251.0 T640.0 251.0 T720.0 251.0 T800.0 251.0 T880.0 251.0 T960.0 251.0 T1040.0 251.0 T1120.0 251.0 T1200.0 251.0 T1280.0 251.0 T1360.0 251.0 T1440.0 251.0 T1520.0 251.0 T1600.0 251.0" stroke-opacity="0.49" style="--d:0.07s"/>
+    <path d="M-170 266.0 Q-127.5 260.2 -85.0 266.0 T0.0 266.0 T85.0 266.0 T170.0 266.0 T255.0 266.0 T340.0 266.0 T425.0 266.0 T510.0 266.0 T595.0 266.0 T680.0 266.0 T765.0 266.0 T850.0 266.0 T935.0 266.0 T1020.0 266.0 T1105.0 266.0 T1190.0 266.0 T1275.0 266.0 T1360.0 266.0 T1445.0 266.0 T1530.0 266.0 T1615.0 266.0" stroke-opacity="0.53" style="--d:0.14s"/>
+    <path d="M-180 281.0 Q-135.0 274.3 -90.0 281.0 T0.0 281.0 T90.0 281.0 T180.0 281.0 T270.0 281.0 T360.0 281.0 T450.0 281.0 T540.0 281.0 T630.0 281.0 T720.0 281.0 T810.0 281.0 T900.0 281.0 T990.0 281.0 T1080.0 281.0 T1170.0 281.0 T1260.0 281.0 T1350.0 281.0 T1440.0 281.0 T1530.0 281.0 T1620.0 281.0" stroke-opacity="0.57" style="--d:0.21s"/>
+    <path d="M-190 296.0 Q-142.5 288.4 -95.0 296.0 T0.0 296.0 T95.0 296.0 T190.0 296.0 T285.0 296.0 T380.0 296.0 T475.0 296.0 T570.0 296.0 T665.0 296.0 T760.0 296.0 T855.0 296.0 T950.0 296.0 T1045.0 296.0 T1140.0 296.0 T1235.0 296.0 T1330.0 296.0 T1425.0 296.0 T1520.0 296.0 T1615.0 296.0 T1710.0 296.0" stroke-opacity="0.61" style="--d:0.28s"/>
+    <path d="M-200 311.0 Q-150.0 302.5 -100.0 311.0 T0.0 311.0 T100.0 311.0 T200.0 311.0 T300.0 311.0 T400.0 311.0 T500.0 311.0 T600.0 311.0 T700.0 311.0 T800.0 311.0 T900.0 311.0 T1000.0 311.0 T1100.0 311.0 T1200.0 311.0 T1300.0 311.0 T1400.0 311.0 T1500.0 311.0 T1600.0 311.0 T1700.0 311.0" stroke-opacity="0.65" style="--d:0.35s"/>
+    <path d="M-210 326.0 Q-157.5 316.6 -105.0 326.0 T0.0 326.0 T105.0 326.0 T210.0 326.0 T315.0 326.0 T420.0 326.0 T525.0 326.0 T630.0 326.0 T735.0 326.0 T840.0 326.0 T945.0 326.0 T1050.0 326.0 T1155.0 326.0 T1260.0 326.0 T1365.0 326.0 T1470.0 326.0 T1575.0 326.0 T1680.0 326.0" stroke-opacity="0.69" style="--d:0.42s"/>
+    <path d="M-220 341.0 Q-165.0 330.7 -110.0 341.0 T0.0 341.0 T110.0 341.0 T220.0 341.0 T330.0 341.0 T440.0 341.0 T550.0 341.0 T660.0 341.0 T770.0 341.0 T880.0 341.0 T990.0 341.0 T1100.0 341.0 T1210.0 341.0 T1320.0 341.0 T1430.0 341.0 T1540.0 341.0 T1650.0 341.0 T1760.0 341.0" stroke-opacity="0.73" style="--d:0.49s"/>
+    <path d="M-230 356.0 Q-172.5 344.8 -115.0 356.0 T0.0 356.0 T115.0 356.0 T230.0 356.0 T345.0 356.0 T460.0 356.0 T575.0 356.0 T690.0 356.0 T805.0 356.0 T920.0 356.0 T1035.0 356.0 T1150.0 356.0 T1265.0 356.0 T1380.0 356.0 T1495.0 356.0 T1610.0 356.0 T1725.0 356.0" stroke-opacity="0.77" style="--d:0.56s"/>
+    <path d="M-240 371.0 Q-180.0 358.9 -120.0 371.0 T0.0 371.0 T120.0 371.0 T240.0 371.0 T360.0 371.0 T480.0 371.0 T600.0 371.0 T720.0 371.0 T840.0 371.0 T960.0 371.0 T1080.0 371.0 T1200.0 371.0 T1320.0 371.0 T1440.0 371.0 T1560.0 371.0 T1680.0 371.0" stroke-opacity="0.81" style="--d:0.63s"/>
+    <path d="M-250 386.0 Q-187.5 373.0 -125.0 386.0 T0.0 386.0 T125.0 386.0 T250.0 386.0 T375.0 386.0 T500.0 386.0 T625.0 386.0 T750.0 386.0 T875.0 386.0 T1000.0 386.0 T1125.0 386.0 T1250.0 386.0 T1375.0 386.0 T1500.0 386.0 T1625.0 386.0 T1750.0 386.0" stroke-opacity="0.85" style="--d:0.70s"/>
+    <path d="M-260 401.0 Q-195.0 387.1 -130.0 401.0 T0.0 401.0 T130.0 401.0 T260.0 401.0 T390.0 401.0 T520.0 401.0 T650.0 401.0 T780.0 401.0 T910.0 401.0 T1040.0 401.0 T1170.0 401.0 T1300.0 401.0 T1430.0 401.0 T1560.0 401.0 T1690.0 401.0 T1820.0 401.0" stroke-opacity="0.89" style="--d:0.77s"/>
+  </g>
+  <g class="sg-frame" fill="none" stroke="#fff">
+    <path d="M550 420 V320 A170 170 0 0 1 890 320 V420" stroke-opacity="0.7" stroke-width="1.5" style="--d:0.00s"/>
+    <path d="M528 420 V320 A192 192 0 0 1 912 320 V420" stroke-opacity="0.3" stroke-width="1" style="--d:0.15s"/>
+    <path d="M504 420 V320 A216 216 0 0 1 936 320 V420" stroke-opacity="0.14" stroke-width="1" style="--d:0.30s"/>
+  </g>
+</svg>
   </div>
 </section>
 
@@ -465,7 +514,7 @@ footer a:hover{color:var(--sea);text-decoration:underline}
 </section>
 
 <section class="section contact" id="contact">
-  <div class="contact-art" aria-hidden="true"></div>
+  <div class="contact-art" aria-hidden="true"><svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><use href="#sg-lines"/></svg></div>
   <div class="wrap">
     <div>
       <div class="label">Next steps</div>

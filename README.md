@@ -5,11 +5,14 @@ Static one-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys
 ## Files
 
 - `index.html`: the whole page (HTML, CSS and a few lines of JS for the nav).
-- `assets/hero.jpg`: cover artwork, shown through the gate-shaped arch at the bottom of the hero and reused in grayscale in the contact section. Never put text on top of it.
-- `assets/og.jpg`: link-preview image. Its URL in `index.html` is absolute; update it when the custom domain is live.
+- `assets/og.jpg`: link-preview image (1200x630), drawn from the same sea-gate motif. Its URL in `index.html` is absolute; update it when the custom domain is live.
 - `assets/haemun-emblem.svg`: round emblem (nav, favicon).
 - `assets/haemun-logo-full.svg`: emblem, wordmark and legal name (footer).
 - `vercel.json`: clean URLs and long-term caching for `/assets`.
+
+## Sea-gate motif
+
+The hero visual is an inline SVG in `index.html` (`svg.seagate`), not an image: a tall arch, a soft light rising at the horizon, and wave lines that glow brighter inside the arch. The contact section reuses the outer wave lines through `<use href="#sg-lines">`. The illustrated gate artwork from the sales deck is not used on the website.
 
 ## Type
 
@@ -31,4 +34,4 @@ Do not add a colour without giving it one of these jobs.
 
 ## Motion
 
-Only the hero animates on load (text rises, the artwork settles inside the arch). Keep it that way: no scroll-triggered effects elsewhere.
+Only the hero animates on load (text rises, the arch and wave lines draw in, the light fades up). Keep it that way: no scroll-triggered effects elsewhere.
