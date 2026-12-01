@@ -3,684 +3,500 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haemun | The Sea Gate for Korean Brands</title>
-<meta name="description" content="Haemun Pte. Ltd. is a curated e-commerce platform and market entry partner helping Korean brands launch in Singapore and Southeast Asia at full price, then move into retail.">
-<meta property="og:title" content="Haemun | The Sea Gate for Korean Brands">
-<meta property="og:description" content="Curated e-commerce and market validation for Korean brands entering Singapore and Southeast Asia.">
-<meta property="og:image" content="assets/og.jpg">
+<title>Haemun | Korean brands in Singapore, at full price</title>
+<meta name="description" content="Haemun Pte. Ltd. is a curated online store and market entry partner in Singapore. We sell Korean brands at full price, measure who buys and returns, and use that evidence to win retail shelf space.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Haemun | Korean brands in Singapore, at full price">
+<meta property="og:description" content="A curated online store and market entry partner for Korean brands entering Singapore and Southeast Asia.">
+<meta property="og:image" content="https://haemun-corporate.vercel.app/assets/og.jpg">
+<meta name="theme-color" content="#121521">
 <link rel="icon" href="assets/haemun-emblem.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Colour roles (see README):
+   --sea        primary: identity, data, structure
+   --ink        secondary: dark sections, body text
+   --seal       accent: calls to action only
+   --paper/--white/--line/--muted  neutrals */
 :root{
-  --paper:#f5f1e9;
-  --paper-2:#ece6da;
-  --ink:#16171b;
-  --ink-2:#3b3d44;
-  --muted:#7a776f;
-  --line:#d9d2c3;
-  --navy:#1d2a6e;
-  --sea:#27368c;
-  --sky:#708ed9;
-  --vermilion:#d4231c;
-  --gold:#e7c200;
-  --night:#0f1220;
-  --serif:"Instrument Serif", "Noto Serif KR", Georgia, serif;
-  --sans:"IBM Plex Sans", system-ui, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, monospace;
-  --kr:"Noto Serif KR", serif;
-  --gutter:clamp(16px, 4vw, 56px);
-  --max:1320px;
+  --sea:#1f2d78;
+  --sea-soft:#d9ddef;
+  --ink:#121521;
+  --ink-2:#3a3f4b;
+  --muted:#6b7080;
+  --seal:#d22a20;
+  --seal-dark:#b01f17;
+  --white:#ffffff;
+  --paper:#f2f3f5;
+  --line:#dfe1e6;
+  --sans:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif;
+  --kr:"IBM Plex Sans KR","IBM Plex Sans",sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+  --max:1240px;
+  --radius:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--sea);color:#fff}
-
-/* subtle paper grain */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
-.kr{font-family:var(--kr);font-weight:500}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
-h2{font-size:clamp(40px,6vw,84px)}
-h2 em,h1 em{font-style:italic;color:var(--sea)}
-.lede{font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:56ch;font-weight:300}
-section{position:relative}
-.rule{border:0;border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,60px);max-width:18ch}
+h3{font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.label{font-size:14px;font-weight:500;color:var(--sea);margin-bottom:20px}
+.lede{font-size:clamp(18px,1.5vw,20px);color:var(--ink-2);max-width:58ch;font-weight:300}
+.section{padding:clamp(88px,11vw,150px) 0}
 
-/* ---------- Nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s,color .4s;color:#fff;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(245,241,233,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--sans);text-decoration:none;padding:14px 24px;border-radius:999px;border:1px solid transparent;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn-cta{background:var(--seal);color:#fff}
+.btn-cta:hover{background:var(--seal-dark)}
+.btn .arr{transition:transform .25s}
+.text-link{font-size:15px;font-weight:500;color:#fff;text-underline-offset:5px;align-self:center}
+.text-link:hover{text-decoration-thickness:2px}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:50%;background:#fff}
-.brand span{font-family:var(--sans);font-weight:600;letter-spacing:.22em;font-size:15px}
-.nav ul{display:flex;gap:30px;list-style:none;font-size:14px}
-.nav ul a{text-decoration:none;opacity:.85;position:relative;padding:4px 0}
-.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
-.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:14px;font-weight:500;text-decoration:none;padding:12px 22px;border-radius:999px;border:1px solid currentColor;transition:all .3s;white-space:nowrap}
-.btn-solid{background:#fff;color:var(--ink);border-color:#fff}
-.btn-solid:hover{background:var(--gold);border-color:var(--gold)}
-.btn-ghost:hover{background:currentColor}
-.btn-ghost:hover span{color:var(--paper)}
-.nav .btn{padding:9px 18px}
-.nav.scrolled .btn-ghost:hover span{color:var(--paper)}
-.nav:not(.scrolled) .btn-ghost:hover span,.hero .btn-ghost:hover span{color:var(--ink)}
-.arrow{transition:transform .3s}
-.btn:hover .arrow{transform:translateX(4px)}
-.menu-toggle{display:none;background:none;border:0;color:inherit;font:500 14px var(--sans);cursor:pointer}
+.brand img{width:38px;height:38px;border-radius:50%;background:#fff}
+.brand span{font-weight:600;letter-spacing:.2em;font-size:15px}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav .btn{padding:10px 18px;font-size:14px}
+.menu-toggle{display:none;background:none;border:0;color:inherit;font:500 15px var(--sans);cursor:pointer;padding:8px 0}
 
-/* ---------- Hero ---------- */
-.hero{min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
-.hero-media{position:absolute;inset:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.08);animation:drift 14s ease-out forwards}
-@keyframes drift{to{transform:scale(1)}}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,30,.5) 0%,rgba(10,13,30,0) 22%,rgba(10,13,30,.1) 42%,rgba(10,13,30,.72) 62%,rgba(10,13,30,.95) 100%)}
-.hero .wrap{position:relative;width:100%;padding-bottom:clamp(40px,7vh,88px);padding-top:120px}
-.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
-.hero h1{font-size:clamp(48px,8vw,124px);line-height:.94}
-.hero h1 em{color:var(--gold)}
-.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:28px;display:flex;gap:14px;align-items:center;opacity:.9}
-.hero .kicker b{font-family:var(--kr);font-size:15px;letter-spacing:.1em;font-weight:700;background:var(--vermilion);padding:3px 10px;border-radius:2px}
-.hero p{font-weight:300;font-size:clamp(17px,1.5vw,20px);max-width:44ch;opacity:.92;margin-bottom:28px}
-.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-meta{display:flex;justify-content:space-between;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;gap:20px;flex-wrap:wrap}
-.reveal-up{opacity:0;transform:translateY(28px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes up{to{opacity:1;transform:none}}
-.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
+/* Hero: the one orchestrated motion moment on the page */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden}
+.hero-art{position:absolute;inset:0}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,21,33,.6) 0%,rgba(18,21,33,0) 18%,rgba(18,21,33,.1) 46%,rgba(18,21,33,.8) 68%,rgba(18,21,33,.96) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:clamp(40px,7vh,80px)}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(40px,5.2vw,76px);line-height:1.04;max-width:14ch}
+.hero p{font-size:clamp(17px,1.4vw,19px);font-weight:300;opacity:.92;margin-bottom:28px;max-width:46ch}
+.hero .actions{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.rise{opacity:0;transform:translateY(20px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.t2{animation-delay:.25s}.rise.t3{animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
 
-/* ---------- Manifesto ---------- */
-.manifesto{padding:clamp(96px,14vw,180px) 0 clamp(64px,9vw,120px)}
-.manifesto .big{font-family:var(--serif);font-size:clamp(34px,4.6vw,68px);line-height:1.08;max-width:22ch;margin:28px 0 0}
-.manifesto .big em{color:var(--sea)}
-.manifesto .big s{text-decoration-thickness:2px;text-decoration-color:var(--vermilion);color:var(--muted)}
-.manifesto-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;align-items:start}
+/* Problem */
+.problem-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+.problem-top .lede{margin-top:28px}
+.cases{display:grid;gap:16px}
+.case{background:var(--paper);border-radius:var(--radius);padding:28px 30px}
+.case .when{font-size:14px;color:var(--muted);margin-bottom:8px}
+.case p{font-size:18px;color:var(--ink)}
+.case b{font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:clamp(64px,8vw,100px);padding-top:40px;border-top:1px solid var(--line)}
+.stat .n{font-size:clamp(52px,5.5vw,80px);font-weight:300;letter-spacing:-.03em;line-height:1;color:var(--sea)}
+.stat p{font-size:15px;color:var(--ink-2);margin-top:12px}
+.stat cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:10px}
 
-/* ---------- Stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:clamp(56px,8vw,96px)}
-.stat{padding:28px 24px 8px 0;border-right:1px solid var(--line)}
-.stat + .stat{padding-left:24px}
-.stat:last-child{border-right:0}
-.stat .n{font-family:var(--serif);font-size:clamp(64px,7.5vw,112px);line-height:1;letter-spacing:-.02em}
-.stat .n sup{font-size:.42em;vertical-align:top;position:relative;top:.25em;margin-left:2px;color:var(--vermilion)}
-.stat p{font-size:15px;color:var(--ink-2);margin-top:14px;max-width:26ch}
-.stat cite{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:14px;text-transform:uppercase}
+/* Platform */
+.platform{background:var(--paper)}
+.platform-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(40px,6vw,96px);margin-top:56px;align-items:start}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:40px 40px}
+.rules h3{font-size:19px;margin-bottom:6px}
+.rules p{font-size:15.5px;color:var(--ink-2)}
+.value{background:var(--white);border-radius:var(--radius);padding:30px}
+.value h3{font-size:19px}
+.value .cap{font-size:14.5px;color:var(--muted);margin:6px 0 26px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bar .name{font-size:14px;font-weight:500;margin-bottom:10px}
+.stack{height:300px;display:flex;flex-direction:column;border-radius:4px;overflow:hidden;font-size:13px}
+.stack div{display:flex;align-items:center;justify-content:center}
+.s-disc{background:repeating-linear-gradient(135deg,#c9cfe6 0 6px,#bcc3df 6px 12px);color:var(--sea)}
+.s-margin{background:var(--sea);color:#fff}
+.s-cogs{background:#8a8f9c;color:#fff}
+.bar .read{margin-top:12px;font-size:15px;color:var(--ink-2)}
+.bar .read b{font-weight:500;color:var(--ink)}
 
-/* ---------- Trap (dark band) ---------- */
-.trap{background:var(--night);color:#eae6dc;padding:clamp(96px,12vw,160px) 0;overflow:hidden}
-.trap .eyebrow{color:#9c98a8}
-.trap h2 em{color:var(--gold)}
-.trap-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,100px);align-items:start}
-.trap .lede{color:#bdb8c8}
-.consequences{list-style:none;counter-reset:c;border-top:1px solid rgba(255,255,255,.14)}
-.consequences li{counter-increment:c;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(18px,1.6vw,22px);font-weight:300;transition:padding .35s, color .35s}
-.consequences li::before{content:"0" counter(c);font-family:var(--mono);font-size:12px;color:var(--vermilion);padding-top:8px;letter-spacing:.1em}
-.consequences li:hover{padding-left:10px;color:#fff}
-.wave{position:absolute;left:0;right:0;bottom:-2px;height:90px;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M0 60a30 30 0 0 1 60 0M60 60a30 30 0 0 1 60 0M10 60a20 20 0 0 1 40 0M70 60a20 20 0 0 1 40 0M20 60a10 10 0 0 1 20 0M80 60a10 10 0 0 1 20 0M-30 30a30 30 0 0 1 60 0M30 30a30 30 0 0 1 60 0M90 30a30 30 0 0 1 60 0'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/120px 60px}
+/* Market */
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);margin-top:56px;align-items:start}
+.chart h3{font-size:16px;display:flex;justify-content:space-between;gap:16px}
+.chart h3 span{color:var(--muted);font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;height:240px;align-items:end;margin-top:24px;border-bottom:1px solid var(--ink)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col b{font-size:13px;font-weight:500;margin-bottom:6px}
+.col i{display:block;width:100%;background:var(--sea);border-radius:3px 3px 0 0}
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
+.share{margin-top:36px}
+.share h3{margin-bottom:14px}
+.share-row{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;font-size:14px;margin-top:10px}
+.share-bar{display:flex;height:30px;border-radius:4px;overflow:hidden;font-size:13px}
+.share-bar .i{background:var(--sea);color:#fff;display:flex;align-items:center;padding-left:12px}
+.share-bar .l{background:var(--sea-soft);color:var(--sea);display:flex;align-items:center;justify-content:center}
+.chart .src{font-size:13px;color:var(--muted);margin-top:14px}
+.reasons{list-style:none}
+.reasons li{padding:20px 0;border-top:1px solid var(--line)}
+.reasons li:last-child{border-bottom:1px solid var(--line)}
+.reasons h3{font-size:19px}
+.reasons p{font-size:15.5px;color:var(--ink-2);margin-top:4px}
 
-/* ---------- Why ---------- */
-.why{padding:clamp(96px,12vw,160px) 0}
-.why-head{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
-.why-body{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
-.pillars{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
-.pillar{padding:26px 24px 30px 0;border-bottom:1px solid var(--line)}
-.pillar:nth-child(odd){border-right:1px solid var(--line)}
-.pillar:nth-child(even){padding-left:24px}
-.pillar .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--sea);text-transform:uppercase}
-.pillar h3{font-size:28px;margin:10px 0 8px}
-.pillar p{font-size:15px;color:var(--ink-2)}
-.pillar.wide{grid-column:1/-1;border-right:0;padding-left:0}
+/* Path to retail */
+.path{background:var(--ink);color:#e9eaf0}
+.path .label{color:#9aa6e6}
+.path .lede{color:#b8bccb}
+.stages{list-style:none;margin-top:64px;counter-reset:st;position:relative}
+.stage{display:grid;grid-template-columns:64px 1fr 1fr;gap:0 40px;padding:40px 0;border-top:1px solid rgba(255,255,255,.12)}
+.stage::before{counter-increment:st;content:counter(st);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:15px;font-weight:500}
+.stage:last-child::before{background:var(--seal);border-color:var(--seal)}
+.stage h3{font-size:clamp(22px,2.2vw,28px);font-weight:400;margin-bottom:14px}
+.stage .measure{font-size:14px;color:#9aa0b3;margin-bottom:8px}
+.stage ul{list-style:none;font-size:15.5px;color:#c9ccd8;display:grid;gap:4px}
+.engagement{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px 26px;align-self:start}
+.engagement .tag{font-size:13px;color:#9aa6e6;margin-bottom:6px}
+.engagement h4{font-size:19px;font-weight:500;color:#fff}
+.engagement .dur{font-size:14px;color:#9aa0b3;margin:2px 0 14px}
+.engagement ul{font-size:14.5px;color:#c9ccd8;gap:6px}
+.engagement li{padding-left:16px;position:relative}
+.engagement li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:#9aa6e6}
+.engagement.included{background:none;border-style:dashed}
+.path-foot{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:#b8bccb}
 
-.value-card{background:#fff;border:1px solid var(--line);padding:32px;position:sticky;top:100px}
-.value-card h3{font-size:30px;margin-bottom:6px}
-.value-card .cap{font-size:14px;color:var(--muted);margin-bottom:28px}
-.bars{display:grid;grid-template-columns:1fr 1fr;gap:28px;height:340px;align-items:stretch}
-.bar{display:flex;flex-direction:column;gap:0}
-.bar .label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:var(--ink-2)}
-.bar .stack{flex:1;display:flex;flex-direction:column;border-radius:2px;overflow:hidden}
-.seg{display:flex;align-items:center;justify-content:center;font-size:12px;font-family:var(--mono);letter-spacing:.06em;color:#fff;transition:flex-grow 1.4s cubic-bezier(.2,.7,.2,1)}
-.seg.disc{background:repeating-linear-gradient(135deg,#e9a23b 0 6px,#e39a2c 6px 12px)}
-.seg.margin{background:var(--sea)}
-.seg.cogs{background:#5a5b60}
-.bar .verdict{margin-top:12px;font-family:var(--serif);font-size:26px;font-style:italic}
-.bar.prem .verdict{color:var(--sea)}
-.bar.mass .verdict{color:#b8721a}
-.value-card:not(.in) .seg{flex-grow:1!important}
+/* Retail */
+.retail-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,96px);align-items:start}
+.retailers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.retailers li{background:var(--white);padding:30px 16px;text-align:center;font-size:clamp(17px,1.6vw,21px);font-weight:400;letter-spacing:.01em}
+.retail .note{font-size:13px;color:var(--muted);margin-top:14px}
 
-/* ---------- Market ---------- */
-.market{background:var(--paper-2);padding:clamp(96px,12vw,160px) 0}
-.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);margin-top:56px}
-.chart{background:var(--paper);border:1px solid var(--line);padding:28px 28px 20px}
-.chart h4{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
-.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;height:260px;align-items:end;margin-top:28px;border-bottom:1px solid var(--ink);padding-bottom:0}
-.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.col i{display:block;width:100%;background:linear-gradient(180deg,var(--sky),var(--sea));height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
-.col:last-child i{background:linear-gradient(180deg,var(--gold),#c9a200)}
-.col b{font-family:var(--mono);font-weight:500;font-size:12px;margin-bottom:8px;opacity:0;transition:opacity .6s .9s}
-.chart.in .col b{opacity:1}
-.years{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center}
-.chart .note{font-size:12px;color:var(--muted);margin-top:16px}
-.share{margin-top:28px;display:grid;gap:14px}
-.share-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;font-family:var(--mono);font-size:12px}
-.share-bar{height:28px;display:flex;border-radius:2px;overflow:hidden;font-size:11px}
-.share-bar .intl{background:var(--sea);color:#fff;display:flex;align-items:center;padding-left:10px}
-.share-bar .local{background:var(--line);display:flex;align-items:center;justify-content:center}
-.gateways{list-style:none;border-top:1px solid var(--ink)}
-.gateways li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
-.gateways .dot{width:12px;height:12px;border-radius:50%;margin-top:9px}
-.gateways h3{font-size:26px}
-.gateways p{font-size:15px;color:var(--ink-2);margin-top:4px}
+/* Contact */
+.contact{position:relative;color:#fff;background:var(--sea);overflow:hidden}
+.contact-art{position:absolute;inset:0;background:url(assets/hero.jpg) center 82%/cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;opacity:.28}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,45,120,.96) 0%,rgba(31,45,120,.75) 55%,rgba(31,45,120,.35) 100%)}
+.contact .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px);align-items:end}
+.contact .label{color:#c6cdf0}
+.contact .lede{color:#e0e4f5;margin:24px 0 32px}
+.contact .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.contact .mail{font-size:18px;color:#fff}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;padding:15px 0;border-top:1px solid rgba(255,255,255,.2);font-size:17px;font-weight:300}
+.steps li:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.steps li::before{content:counter(s);font-weight:500;color:#c6cdf0}
 
-/* ---------- Method ---------- */
-.method{padding:clamp(96px,12vw,160px) 0}
-.method-head{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
-.track{margin-top:72px;position:relative}
-.track-line{position:absolute;top:22px;left:0;right:0;height:1px;background:var(--line)}
-.track-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--vermilion));transition:width 2s cubic-bezier(.3,.6,.2,1)}
-.track.in .track-line i{width:100%}
-.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
-.stage .num{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:13px;margin-bottom:24px;transition:background .4s,color .4s}
-.stage:hover .num{background:var(--ink);color:var(--paper)}
-.stage .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
-.tag.h{border-color:var(--sea);color:var(--sea)}
-.tag.r{border-color:var(--vermilion);color:var(--vermilion)}
-.stage h3{font-size:27px;line-height:1.08;margin-bottom:14px}
-.stage ul{list-style:none;font-size:14px;color:var(--ink-2)}
-.stage li{padding:6px 0;border-top:1px dashed var(--line)}
-.stage:last-child .num{background:var(--vermilion);border-color:var(--vermilion);color:#fff}
-.glossary{margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);display:flex;gap:28px;flex-wrap:wrap;text-transform:uppercase}
-
-/* ---------- Services ---------- */
-.services{background:var(--ink);color:#ece8de;padding:clamp(96px,12vw,160px) 0}
-.services .eyebrow{color:#8f8c86}
-.services h2 em{color:var(--gold)}
-.services .lede{color:#b9b5ab}
-.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid rgba(255,255,255,.18)}
-.svc{padding:32px 24px 36px;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;transition:background .4s}
-.svc:first-child{padding-left:0}
-.svc:last-child{border-right:0}
-.svc:hover{background:rgba(255,255,255,.03)}
-.svc .phase{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.svc h3{font-size:34px;margin:14px 0 6px}
-.svc .dur{font-size:14px;color:#9e9a92;margin-bottom:22px}
-.svc p.sum{font-size:15px;color:#cfcac0;margin-bottom:22px}
-.svc ul{list-style:none;font-size:14px;color:#b9b5ab;margin-top:auto}
-.svc li{padding:7px 0;border-top:1px solid rgba(255,255,255,.09);display:flex;gap:10px}
-.svc li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sky);margin-top:9px;flex:none}
-.svc-foot{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:#b9b5ab;font-size:15px}
-.services .btn-solid{background:var(--gold);border-color:var(--gold)}
-.services .btn-solid:hover{background:#fff;border-color:#fff}
-
-/* ---------- Retail ---------- */
-.retail{padding:clamp(96px,12vw,160px) 0 clamp(64px,8vw,110px)}
-.retail-head{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
-.marquee{overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:30px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;gap:64px;width:max-content;animation:scroll 40s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee span{font-family:var(--serif);font-size:clamp(40px,5vw,72px);white-space:nowrap;display:flex;align-items:center;gap:64px}
-.marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--vermilion);display:inline-block}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.retail .fine{font-size:13px;color:var(--muted);margin-top:16px}
-
-/* ---------- Contact ---------- */
-.contact{position:relative;color:#fff;overflow:hidden;background:var(--night)}
-.contact-bg{position:absolute;inset:0;background:url(assets/hero.jpg) center 78%/cover;opacity:.55}
-.contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,30,.96) 0%,rgba(10,13,30,.82) 50%,rgba(10,13,30,.45) 100%)}
-.contact .wrap{position:relative;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,96px)}
-.contact h2 em{color:var(--gold)}
-.contact .eyebrow{color:#a9a6b5}
-.contact .lede{color:#d4d1dc;margin:24px 0 36px}
-.mail{font-family:var(--serif);font-size:clamp(32px,4vw,56px);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);transition:border-color .3s,color .3s}
-.mail:hover{color:var(--gold);border-color:var(--gold)}
-.steps{list-style:none;counter-reset:s;align-self:end;border-top:1px solid rgba(255,255,255,.25)}
-.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:18px;font-weight:300}
-.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--gold);padding-top:5px}
-.steps li:last-child{font-family:var(--serif);font-size:28px;font-style:italic;color:var(--gold)}
-
-/* ---------- Footer ---------- */
-footer{background:var(--paper);padding:64px 0 40px;font-size:14px;color:var(--ink-2)}
-.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line)}
-.foot-logo{width:min(320px,100%)}
-footer h5{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-footer ul{list-style:none;display:grid;gap:8px}
+/* Footer */
+footer{padding:64px 0 36px;font-size:14.5px;color:var(--ink-2)}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.foot img{width:min(300px,100%)}
+footer h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:6px}
 footer a{text-decoration:none}
-footer a:hover{color:var(--sea)}
-.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:13px;color:var(--muted)}
-.foot-bottom .kr{color:var(--ink)}
+footer a:hover{color:var(--sea);text-decoration:underline}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:var(--muted)}
+.foot-bottom .kr{font-family:var(--kr);color:var(--ink)}
 
-/* ---------- Scroll reveal ---------- */
-.r{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-.r.in{opacity:1;transform:none}
-.r.dl1{transition-delay:.1s}.r.dl2{transition-delay:.2s}.r.dl3{transition-delay:.3s}.r.dl4{transition-delay:.4s}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1080px){
-  .svc-grid{grid-template-columns:1fr 1fr}
-  .svc:nth-child(2){border-right:0}
-  .svc:nth-child(3){padding-left:0}
-  .svc:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.12)}
-  .stages{grid-template-columns:repeat(3,1fr);row-gap:48px}
-  .track-line{display:none}
-  .why-body{grid-template-columns:1fr}
-  .value-card{position:static}
+/* Responsive */
+@media (max-width:1000px){
+  .stats{grid-template-columns:1fr 1fr;row-gap:40px}
+  .platform-grid,.market-grid{grid-template-columns:1fr}
+  .stage{grid-template-columns:64px 1fr}
+  .engagement{grid-column:2;margin-top:24px}
 }
-@media (max-width:880px){
+@media (max-width:820px){
   .nav ul,.nav .btn{display:none}
   .menu-toggle{display:block}
-  .nav.open{background:var(--paper);color:var(--ink)}
-  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:12px var(--gutter) 28px;gap:16px;font-size:18px;border-bottom:1px solid var(--line)}
+  .nav.open{background:var(--white);color:var(--ink)}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--white);padding:8px var(--gutter) 28px;gap:18px;font-size:18px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
   .hero{display:block;min-height:0}
-  .hero-media{bottom:auto;height:62svh}
-  .hero-media img{object-position:center top}
-  .hero-media::after{background:linear-gradient(180deg,rgba(10,13,30,.45) 0%,rgba(10,13,30,0) 25%,rgba(10,13,30,0) 60%,var(--night) 100%)}
-  .hero .wrap{padding-top:52svh}
-  .hero-grid{gap:24px}
-  .hero-grid,.manifesto-cols,.trap-grid,.why-head,.market-grid,.method-head,.retail-head,.contact .wrap{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(3){padding-left:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line);padding-bottom:28px}
-  .foot-top{grid-template-columns:1fr 1fr}
-  .foot-top > div:first-child{grid-column:1/-1}
+  .hero-art{bottom:auto;height:60svh}
+  .hero-art img{object-position:center top}
+  .hero-art::after{background:linear-gradient(180deg,rgba(18,21,33,.4) 0%,rgba(18,21,33,0) 25%,rgba(18,21,33,0) 62%,var(--ink) 100%)}
+  .hero .wrap{padding-top:50svh}
+  .hero-grid,.problem-top,.retail-grid,.contact .wrap{grid-template-columns:1fr}
+  .hero-grid{gap:20px}
+  .rules{grid-template-columns:1fr;gap:28px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
 }
-@media (max-width:600px){
+@media (max-width:560px){
   body{font-size:16px}
   .stats{grid-template-columns:1fr}
-  .stat,.stat + .stat{padding-left:0;border-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}
-  .pillars{grid-template-columns:1fr}
-  .pillar,.pillar:nth-child(even){padding-left:0;border-right:0!important}
-  .svc-grid{grid-template-columns:1fr}
-  .svc,.svc:nth-child(3){padding-left:0;padding-right:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
-  .stages{grid-template-columns:1fr}
-  .bars{height:280px}
-  .value-card{padding:22px}
-  .cols,.years{gap:8px}
-  .hero-meta span:nth-child(n+3){display:none}
-  .foot-top{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr}
+  .stage::before{margin-bottom:18px}
+  .engagement{grid-column:1}
+  .retailers li{padding:22px 6px;font-size:15px}
+  .stack{height:240px}
+  .value{padding:22px}
+  .cols,.years{gap:6px}
+  .col b{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .r,.reveal-up{opacity:1;transform:none}
+  .rise{opacity:1;transform:none}
+  .hero-art img{transform:none}
 }
 </style>
 </head>
 <body>
 
-<!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="Haemun home">
-      <img src="assets/haemun-emblem.svg" alt="">
-      <span>HAEMUN</span>
-    </a>
+    <a href="#top" class="brand" aria-label="Haemun home"><img src="assets/haemun-emblem.svg" alt=""><span>HAEMUN</span></a>
     <nav aria-label="Primary">
       <ul id="menu">
-        <li><a href="#approach">Approach</a></li>
-        <li><a href="#market">Market</a></li>
-        <li><a href="#method">Method</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#retail">Retail</a></li>
+        <li><a href="#problem">Why full price</a></li>
+        <li><a href="#platform">The platform</a></li>
+        <li><a href="#market">Singapore</a></li>
+        <li><a href="#path">Path to retail</a></li>
       </ul>
     </nav>
-    <a href="#contact" class="btn btn-ghost"><span>Book a discovery call</span></a>
+    <a href="#contact" class="btn btn-cta">Book a discovery meeting</a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <main id="top">
 
-<!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="hero-media"><img src="assets/hero.jpg" alt="A woodblock-style illustration of a red and gold gate bearing the characters 해문 above rolling ocean waves between rocky islands." fetchpriority="high"></div>
+  <div class="hero-art"><img src="assets/hero.jpg" alt="Woodblock-style illustration of a red and gold gate marked 해문 above ocean waves breaking between rocky islands." fetchpriority="high"></div>
   <div class="wrap">
     <div class="hero-grid">
-      <div>
-        <div class="kicker reveal-up"><b>해문</b> Sea gate · Singapore</div>
-        <h1 class="reveal-up d1">Korean brands,<br>at <em>full value.</em></h1>
-      </div>
-      <div class="reveal-up d2">
-        <p>Haemun is a curated e-commerce platform and market entry partner. We help Korean brands enter Singapore and Southeast Asia without trading their brand for a discount, then turn proven demand into retail shelf space.</p>
+      <h1 class="rise">Launch your Korean brand in Singapore at full&nbsp;price.</h1>
+      <div class="rise t2">
+        <p>Haemun is a curated online store and market entry partner in Singapore. We sell your products at full price, track who buys and who comes back, and take that evidence to retail buyers.</p>
         <div class="actions">
-          <a href="#contact" class="btn btn-solid">Start a conversation <span class="arrow">→</span></a>
-          <a href="#method" class="btn btn-ghost"><span>See our method</span></a>
+          <a href="#contact" class="btn btn-cta">Book a discovery meeting <span class="arr">→</span></a>
+          <a href="#path" class="text-link">See the path to retail</a>
         </div>
       </div>
-    </div>
-    <div class="hero-meta reveal-up d3">
-      <span>Haemun Pte. Ltd.</span>
-      <span>Curated e-commerce</span>
-      <span>Market validation</span>
-      <span>Retail placement</span>
     </div>
   </div>
 </section>
 
-<!-- ================= MANIFESTO + STATS ================= -->
-<section class="manifesto" id="approach">
+<section class="section" id="problem">
   <div class="wrap">
-    <div class="eyebrow r">The problem with the shortcut</div>
-    <p class="big r dl1">Mainstream marketplaces sell <s>discounts</s>. We exist to build <em>value</em>.</p>
-    <div class="manifesto-cols">
-      <p class="lede r dl2">Most e-commerce in the region runs on flash sales, vouchers and countdown timers. For an established brand that is a cost of doing business. For a new brand in a new market, it is a trap that sets your price in the customer's mind before you have had a chance to earn it.</p>
-      <p class="lede r dl3">Haemun was built as the opposite: a gated, editorial storefront where every brand is sourced and approved, every product is presented with care, and discounting is earned through performance rather than used to buy attention.</p>
+    <div class="problem-top">
+      <div>
+        <div class="label">Why full price</div>
+        <h2>A discount launch sets your price for years.</h2>
+        <p class="lede">Singapore's largest marketplaces compete on vouchers, flash sales and countdown timers. A new brand that launches there teaches its first customers to wait for a deal. Distributors and retailers then can't sell it at full price with a healthy margin.</p>
+      </div>
+      <div class="cases">
+        <div class="case">
+          <div class="when">K-beauty brand, 2017 to 2020</div>
+          <p>Entered Singapore through a marketplace and reached physical retail within 12 months. Without clear differentiation or digital traction, it <b>left the market in February 2020</b>.</p>
+        </div>
+        <div class="case">
+          <div class="when">Korean skincare brand, first six months</div>
+          <p>Listed on Shopee and TikTok Shop with discount vouchers and <b>sold 17 units</b>. It had no baseline price and no demand data to show a retailer.</p>
+        </div>
+      </div>
     </div>
 
     <div class="stats">
-      <div class="stat r"><div class="n" data-count="84">0<sup>%</sup></div><p>of price promotions are unprofitable over the long run.</p><cite>Binet / IPA / Nielsen</cite></div>
-      <div class="stat r dl1"><div class="n" data-count="40">0<sup>%</sup></div><p>of promotional volume is subsidised. Those customers would have paid full price anyway.</p><cite>Opener</cite></div>
-      <div class="stat r dl2"><div class="n" data-count="12">0<sup>%</sup></div><p>of consumers say deep discounts make a brand feel cheap.</p><cite>Angarum Media</cite></div>
-      <div class="stat r dl3"><div class="n" data-count="11">0<sup>%</sup></div><p>have abandoned brands they felt were cheapened by aggressive markdowns.</p><cite>Angarum Media</cite></div>
+      <div class="stat"><div class="n">84%</div><p>of price promotions are unprofitable over the long run.</p><cite>Binet, IPA and Nielsen</cite></div>
+      <div class="stat"><div class="n">40%</div><p>of promotional volume goes to customers who would have paid full price anyway.</p><cite>Opener</cite></div>
+      <div class="stat"><div class="n">12%</div><p>of consumers say deep discounts make a brand feel cheap.</p><cite>Angarum Media</cite></div>
+      <div class="stat"><div class="n">11%</div><p>have abandoned a brand they felt aggressive markdowns had cheapened.</p><cite>Angarum Media</cite></div>
     </div>
   </div>
 </section>
 
-<!-- ================= TRAP ================= -->
-<section class="trap">
-  <div class="wrap trap-grid">
-    <div>
-      <div class="eyebrow r">New brand, new market, discount platform</div>
-      <h2 class="r dl1" style="margin:24px 0 28px">Launch on discount and the <em>price</em> becomes the brand.</h2>
-      <p class="lede r dl2">It anchors you as "cheap", trains customers to buy only on deal, and makes it extremely hard to ever sell at full price again. We have watched capable Korean brands spend years in the region and leave with little to show for it.</p>
-    </div>
-    <ol class="consequences r dl2">
-      <li>You build deal loyalty, not brand loyalty.</li>
-      <li>Perceived value and pricing power drop, permanently.</li>
-      <li>You become structurally dependent on platforms and promotions.</li>
-      <li>Unit economics and future retail partnerships suffer.</li>
-      <li>Distributors can no longer sell at full price for healthy margins.</li>
-    </ol>
-  </div>
-  <div class="wave" aria-hidden="true"></div>
-</section>
-
-<!-- ================= WHY ================= -->
-<section class="why">
+<section class="section platform" id="platform">
   <div class="wrap">
-    <div class="why-head">
-      <div>
-        <div class="eyebrow r">Why Haemun</div>
-        <h2 class="r dl1" style="margin-top:24px">A storefront that <em>protects</em> the brands on it.</h2>
+    <div class="label">The platform</div>
+    <h2>Haemun lists only brands we have sourced and approved.</h2>
+    <div class="platform-grid">
+      <div class="rules">
+        <div><h3>Gated listings</h3><p>We source every brand ourselves. Your products sit next to brands of the same standard.</p></div>
+        <div><h3>Monthly editorials</h3><p>Product stories and discovery content give customers a reason to pay full price.</p></div>
+        <div><h3>Presentation standards</h3><p>We check the imagery and copy on every listing before it goes live.</p></div>
+        <div><h3>Discounts follow sales</h3><p>A product earns a discount through its sales performance. The calendar doesn't decide.</p></div>
+        <div><h3>Zero-budget cashback</h3><p>Customers earn cashback to spend on their next order, and you don't fund it.</p></div>
+        <div><h3>Beauty, fashion, wellness, pets</h3><p>Customers come back for different categories and find your brand on the way.</p></div>
       </div>
-      <p class="lede r dl2">Everything about the platform is designed so that a customer's first encounter with your brand happens at full price, in good company, with a story attached.</p>
-    </div>
-
-    <div class="why-body">
-      <div class="pillars">
-        <div class="pillar r"><div class="k">01 · Curation</div><h3>Sourced &amp; approved</h3><p>Only brands we have sourced and approved are listed. Gated access keeps the shelf exclusive.</p></div>
-        <div class="pillar r dl1"><div class="k">02 · Editorial</div><h3>Discovery content</h3><p>Monthly product editorials and discovery content that tell your story, not just your price.</p></div>
-        <div class="pillar r"><div class="k">03 · Presentation</div><h3>Enforced quality</h3><p>Quality control on every listing, from imagery to copy, so your products look the way they should.</p></div>
-        <div class="pillar r dl1"><div class="k">04 · Pricing</div><h3>Earned discounts</h3><p>A discounting model driven by sales performance, never by a race to the bottom.</p></div>
-        <div class="pillar r"><div class="k">05 · Loyalty</div><h3>Cashback rewards</h3><p>A zero-budget cashback rewards programme that brings customers back without eroding margin.</p></div>
-        <div class="pillar r dl1"><div class="k">06 · Breadth</div><h3>Reasons to return</h3><p>Beauty, fashion, wellness, pet care and more, so customers return often and discover adjacent brands.</p></div>
-      </div>
-
-      <aside class="value-card r" id="valueCard" aria-label="How price shapes consumer perception">
-        <h3>Where the money goes</h3>
-        <p class="cap">Consumer perception of a brand, by how its price is built.</p>
+      <figure class="value" aria-label="Chart comparing how a premium price and a mass-market price are built">
+        <h3>How customers read a price</h3>
+        <p class="cap">Above the cost of goods, a premium price is mostly margin. A mass-market price is mostly discount.</p>
         <div class="bars">
-          <div class="bar prem">
-            <div class="label">Premium</div>
-            <div class="stack">
-              <div class="seg disc" style="flex-grow:16">Discount</div>
-              <div class="seg margin" style="flex-grow:68">Margin</div>
-              <div class="seg cogs" style="flex-grow:16">COGS</div>
-            </div>
-            <div class="verdict">Value</div>
+          <div class="bar">
+            <div class="name">Premium</div>
+            <div class="stack"><div class="s-disc" style="flex:16">Discount</div><div class="s-margin" style="flex:68">Margin</div><div class="s-cogs" style="flex:16">COGS</div></div>
+            <div class="read">Customers read <b>value</b></div>
           </div>
-          <div class="bar mass">
-            <div class="label">Mass market</div>
-            <div class="stack">
-              <div class="seg disc" style="flex-grow:74">Discount</div>
-              <div class="seg margin" style="flex-grow:10">Margin</div>
-              <div class="seg cogs" style="flex-grow:16">COGS</div>
-            </div>
-            <div class="verdict">Cheap</div>
+          <div class="bar">
+            <div class="name">Mass market</div>
+            <div class="stack"><div class="s-disc" style="flex:66">Discount</div><div class="s-margin" style="flex:18">Margin</div><div class="s-cogs" style="flex:16">COGS</div></div>
+            <div class="read">Customers read <b>cheap</b></div>
           </div>
         </div>
-      </aside>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= MARKET ================= -->
-<section class="market" id="market">
+<section class="section" id="market">
   <div class="wrap">
-    <div class="eyebrow r">The market</div>
-    <h2 class="r dl1" style="margin-top:24px;max-width:16ch">Singapore: the gateway to <em>Southeast Asia</em>.</h2>
-    <p class="lede r dl2" style="margin-top:24px">We focus on body and beauty care across Singapore, Malaysia and Indonesia, using Singapore as the launchpad. Its regulations align with the ASEAN Cosmetic Directive, so HSA compliance here reduces uncertainty when expanding across the region.</p>
-
+    <div class="label">Singapore</div>
+    <h2>Singapore is the test market for Southeast Asia.</h2>
+    <p class="lede" style="margin-top:28px">Singapore's cosmetic rules follow the ASEAN Cosmetic Directive. A brand that is compliant with Singapore's Health Sciences Authority (HSA) has a clearer route into Malaysia and Indonesia, which is where we focus next.</p>
     <div class="market-grid">
-      <div>
-        <div class="chart r" id="gmvChart">
-          <h4><span>Singapore beauty &amp; cosmetics GMV</span><span>US$ bn</span></h4>
-          <div class="cols">
-            <div class="col"><b>1.04</b><i data-h="1.04"></i></div>
-            <div class="col"><b>1.07</b><i data-h="1.07"></i></div>
-            <div class="col"><b>1.10</b><i data-h="1.10"></i></div>
-            <div class="col"><b>1.13</b><i data-h="1.13"></i></div>
-            <div class="col"><b>1.24</b><i data-h="1.24"></i></div>
-            <div class="col"><b>1.24</b><i data-h="1.24"></i></div>
-          </div>
-          <div class="years"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
-
-          <div class="share">
-            <div class="share-row"><span>2020</span><div class="share-bar"><div class="intl" style="width:90%">International 90%</div><div class="local" style="width:10%">10%</div></div></div>
-            <div class="share-row"><span>2025</span><div class="share-bar"><div class="intl" style="width:88%">International 88%</div><div class="local" style="width:12%">12%</div></div></div>
-          </div>
-          <p class="note">Consistent GMV growth, with international brands still commanding the vast majority of consumer spend.</p>
+      <figure class="chart">
+        <h3>Beauty and cosmetics GMV, Singapore <span>US$ billions</span></h3>
+        <div class="cols" role="img" aria-label="GMV rose from 1.04 billion US dollars in 2020 to 1.24 billion in 2024 and 2025">
+          <div class="col"><b>1.04</b><i style="height:35%"></i></div>
+          <div class="col"><b>1.07</b><i style="height:42.5%"></i></div>
+          <div class="col"><b>1.10</b><i style="height:50%"></i></div>
+          <div class="col"><b>1.13</b><i style="height:57.5%"></i></div>
+          <div class="col"><b>1.24</b><i style="height:85%"></i></div>
+          <div class="col"><b>1.24</b><i style="height:85%"></i></div>
         </div>
-      </div>
-
-      <ul class="gateways">
-        <li class="r"><span class="dot" style="background:#a64d79"></span><div><h3>Affluent consumers</h3><p>A market that spends on premium products and expects quality.</p></div></li>
-        <li class="r dl1"><span class="dot" style="background:var(--sea)"></span><div><h3>Hungry for skincare innovation</h3><p>Strong, steady demand for K-beauty and new formulations.</p></div></li>
-        <li class="r dl2"><span class="dot" style="background:#3f7f8c"></span><div><h3>Omnichannel ready</h3><p>Well developed e-commerce and retail channels, online and off.</p></div></li>
-        <li class="r dl3"><span class="dot" style="background:#c29a12"></span><div><h3>Regional gateway</h3><p>A launchpad into Southeast Asian markets and travel retail.</p></div></li>
-        <li class="r dl4"><span class="dot" style="background:var(--vermilion)"></span><div><h3>Transparent regulation</h3><p>Clear rules and robust business infrastructure reduce execution risk.</p></div></li>
+        <div class="years"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
+        <div class="share">
+          <h3>Share of spend, international vs local brands</h3>
+          <div class="share-row"><span>2020</span><div class="share-bar"><div class="i" style="width:90%">International 90%</div><div class="l" style="width:10%">10%</div></div></div>
+          <div class="share-row"><span>2025</span><div class="share-bar"><div class="i" style="width:88%">International 88%</div><div class="l" style="width:12%">12%</div></div></div>
+        </div>
+        <p class="src">Bars start at US$0.90 billion to show year-on-year change.</p>
+      </figure>
+      <ul class="reasons">
+        <li><h3>Shoppers who pay for premium</h3><p>An affluent market where people spend on quality skincare.</p></li>
+        <li><h3>Steady demand for K-beauty</h3><p>Customers look for new formulations and Korean brands.</p></li>
+        <li><h3>Online and in-store, both mature</h3><p>Established e-commerce and an omnichannel retail scene.</p></li>
+        <li><h3>A gateway to the region</h3><p>A launchpad into Southeast Asia and travel retail.</p></li>
+        <li><h3>Clear regulation</h3><p>Transparent rules and dependable business infrastructure cut execution risk.</p></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= METHOD ================= -->
-<section class="method" id="method">
+<section class="section path" id="path">
   <div class="wrap">
-    <div class="method-head">
-      <div>
-        <div class="eyebrow r">Our method</div>
-        <h2 class="r dl1" style="margin-top:24px">Prove it first. <em>Then</em> take it to the shelf.</h2>
-      </div>
-      <p class="lede r dl2">Retailers want evidence, not enthusiasm. We validate your brand digitally, on demand, commercially and over time, so that by the time we sit down with a buyer, the numbers make the case for you.</p>
-    </div>
+    <div class="label">Path to retail</div>
+    <h2>From first sale to store shelf, in five stages.</h2>
+    <p class="lede" style="margin-top:28px">Retail buyers ask what sells, at what price, to whom, and whether those customers come back. Each stage answers part of that. You can start at whichever stage fits where your brand is today.</p>
 
-    <div class="track" id="track">
-      <div class="track-line"><i></i></div>
-      <div class="stages">
-        <div class="stage r">
-          <div class="num">01</div>
-          <div class="tags"><span class="tag h">Haemun</span></div>
+    <ol class="stages">
+      <li class="stage">
+        <div>
           <h3>Set your baseline price</h3>
-          <ul><li>Sell at full price</li><li>Which SKUs move, and how often</li><li>Which SKUs sell together</li><li>Do customers return?</li></ul>
+          <div class="measure">What we measure</div>
+          <ul><li>Sales at full price</li><li>Which SKUs sell, how many and how often</li><li>Which SKUs sell together</li><li>Whether the same customers return</li></ul>
         </div>
-        <div class="stage r dl1">
-          <div class="num">02</div>
-          <div class="tags"><span class="tag">Social</span><span class="tag">On-site</span></div>
+        <div class="engagement"><div class="tag">Engagement</div><h4>Digital Validation</h4><div class="dur">30 days</div>
+          <ul><li>Brand listing on Haemun, up to 20 SKUs plus variants</li><li>Assisted setup and product editorial</li><li>Performance tracking with monthly and end-of-campaign reports</li></ul></div>
+      </li>
+      <li class="stage">
+        <div>
           <h3>Generate customer demand</h3>
-          <ul><li>Discovery &amp; education videos</li><li>Sampling and sample tracking</li><li>Prospect data collection</li><li>CRM and mailing list</li></ul>
+          <div class="measure">What we measure</div>
+          <ul><li>Sample collection from discovery and education videos</li><li>Prospect data, built into a CRM</li><li>Mailing list growth</li></ul>
         </div>
-        <div class="stage r dl2">
-          <div class="num">03</div>
-          <div class="tags"><span class="tag">Social</span><span class="tag">On-site</span></div>
+        <div class="engagement"><div class="tag">Engagement</div><h4>Demand Validation</h4><div class="dur">30 days</div>
+          <ul><li>Sampling machine design and mall placement</li><li>CRM setup and database handover</li><li>HSA notification and Importer of Record</li><li>Warehousing and stock replenishment</li></ul></div>
+      </li>
+      <li class="stage">
+        <div>
           <h3>Build commercial evidence</h3>
-          <ul><li>Launch a retail booth</li><li>Footfall and source tracking</li><li>SKU sales and velocity</li><li>Basket value, size, sign-ups</li></ul>
+          <div class="measure">What we measure</div>
+          <ul><li>Booth footfall and where visitors came from</li><li>SKU sales and velocity</li><li>Average basket value and size</li><li>Loyalty sign-ups</li></ul>
         </div>
-        <div class="stage r dl3">
-          <div class="num">04</div>
-          <div class="tags"><span class="tag">Social</span><span class="tag h">Haemun</span></div>
-          <h3>Track persistence</h3>
-          <ul><li>Return visits and cashback use</li><li>Adjacent and new SKUs sold</li><li>Basket value and size</li><li>SKUs per customer</li></ul>
+        <div class="engagement"><div class="tag">Engagement</div><h4>Commercial Validation</h4><div class="dur">90 days</div>
+          <ul><li>Retail booth design, build and removal</li><li>Mall location, POS and two booth staff</li><li>Warehousing, replenishment and daily sales reports</li><li>Market Entry Proof Pack</li></ul></div>
+      </li>
+      <li class="stage">
+        <div>
+          <h3>Track who comes back</h3>
+          <div class="measure">What we measure</div>
+          <ul><li>Return visits and cashback use</li><li>Adjacent and new SKUs sold</li><li>SKUs per customer</li></ul>
         </div>
-        <div class="stage r dl4">
-          <div class="num">05</div>
-          <div class="tags"><span class="tag r">In-store</span></div>
-          <h3>Negotiate placement</h3>
-          <ul><li>Show demand</li><li>Show market price</li><li>Show the customer pool</li><li>Show brand value</li></ul>
+        <div class="engagement included"><div class="tag">Included in</div><h4>Commercial Validation</h4><div class="dur">60 days of persistence tracking</div></div>
+      </li>
+      <li class="stage">
+        <div>
+          <h3>Negotiate store placement</h3>
+          <div class="measure">What we show retail buyers</div>
+          <ul><li>Proven demand and market price</li><li>Your customer pool</li><li>Your brand's value at full price</li></ul>
         </div>
-      </div>
-    </div>
-    <div class="glossary r"><span>Digital</span><span>·</span><span>Demand</span><span>·</span><span>Commercial</span><span>·</span><span>Persistence</span></div>
-  </div>
-</section>
+        <div class="engagement"><div class="tag">Engagement</div><h4>Distributor Management</h4><div class="dur">24 months, renewable</div>
+          <ul><li>Distributor sourcing and liaison</li><li>Product presentation and placement negotiation</li><li>Stock placement and replenishment</li><li>Monthly and quarterly sales reports</li></ul></div>
+      </li>
+    </ol>
 
-<!-- ================= SERVICES ================= -->
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="eyebrow r">Engagements</div>
-    <h2 class="r dl1" style="margin:24px 0;max-width:15ch">Four ways to <em>work</em> with us.</h2>
-    <p class="lede r dl2">Start where your brand is today. Each engagement stands alone, and each builds the evidence for the next.</p>
-
-    <div class="svc-grid">
-      <article class="svc r">
-        <div class="phase">Phase 01</div>
-        <h3>Digital Validation</h3>
-        <div class="dur">30 days</div>
-        <p class="sum">List on Haemun at full price and learn what the market will pay.</p>
-        <ul><li>Brand listing on Haemun</li><li>Up to 20 SKUs plus variants</li><li>Assisted setup</li><li>Product editorial</li><li>Performance tracking &amp; monthly reports</li><li>End of campaign report</li></ul>
-      </article>
-      <article class="svc r dl1">
-        <div class="phase">Phase 02</div>
-        <h3>Demand Validation</h3>
-        <div class="dur">30 days</div>
-        <p class="sum">Put product in customers' hands and capture who wants more.</p>
-        <ul><li>Sampling machine design &amp; mall placement</li><li>CRM setup and database handover</li><li>HSA notification</li><li>Importer of Record</li><li>Warehousing &amp; replenishment</li><li>Monthly &amp; end of campaign reports</li></ul>
-      </article>
-      <article class="svc r dl2">
-        <div class="phase">Phase 03</div>
-        <h3>Commercial Validation</h3>
-        <div class="dur">90 days</div>
-        <p class="sum">A physical retail presence that proves sell-through in the real world.</p>
-        <ul><li>Retail booth design, build &amp; removal</li><li>Mall location and POS</li><li>Two dedicated booth staff</li><li>Warehousing &amp; replenishment</li><li>Daily sales reports</li><li>Market Entry Proof Pack</li><li>60 days persistence tracking</li></ul>
-      </article>
-      <article class="svc r dl3">
-        <div class="phase">Phase 04</div>
-        <h3>Distributor Management</h3>
-        <div class="dur">24 months, renewable</div>
-        <p class="sum">Take validated brands into the region's leading retailers.</p>
-        <ul><li>Distributor sourcing</li><li>Product presentation</li><li>Placement negotiation</li><li>Stock placement &amp; replenishment</li><li>Distributor liaison</li><li>Monthly &amp; quarterly sales reports</li></ul>
-      </article>
-    </div>
-
-    <div class="svc-foot r">
-      <span>Every engagement is fully project managed by our team in Singapore. Rates and proposals on request.</span>
-      <a href="#contact" class="btn btn-solid">Request a proposal <span class="arrow">→</span></a>
+    <div class="path-foot">
+      <span>Our team in Singapore manages every engagement. Rates are in your proposal.</span>
+      <a href="#contact" class="btn btn-cta">Request a proposal <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ================= RETAIL ================= -->
-<section class="retail" id="retail">
-  <div class="wrap">
-    <div class="retail-head">
-      <div>
-        <div class="eyebrow r">From platform to shelf</div>
-        <h2 class="r dl1" style="margin-top:24px">We help brands get into <em>stores</em>.</h2>
-      </div>
-      <p class="lede r dl2">With validated demand in hand, we negotiate placement with the department stores, beauty specialists and pharmacies where Singapore actually shops.</p>
+<section class="section retail" id="retail">
+  <div class="wrap retail-grid">
+    <div>
+      <div class="label">Store placement</div>
+      <h2>The retailers we pitch for you.</h2>
+      <p class="lede" style="margin-top:28px">Department stores, beauty specialists and pharmacies where Singapore shops for skincare.</p>
+    </div>
+    <div>
+      <ul class="retailers">
+        <li>TANGS</li><li>Takashimaya</li><li>Sephora</li>
+        <li>Escentials</li><li>Sasa</li><li>Amaris</li>
+        <li>Watsons</li><li>Guardian</li><li>Unity</li>
+      </ul>
+      <p class="note">Retailer names are trademarks of their owners and show the channels we target.</p>
     </div>
   </div>
-  <div class="marquee r" aria-label="Retailers we pursue placement with: TANGS, Takashimaya, Escentials, Amaris, Sephora, Sasa, Watsons, Guardian, Unity">
-    <div class="marquee-track" aria-hidden="true">
-      <span>TANGS</span><span>Takashimaya</span><span>Escentials</span><span>Amaris</span><span>Sephora</span><span>Sasa</span><span>Watsons</span><span>Guardian</span><span>Unity</span>
-      <span>TANGS</span><span>Takashimaya</span><span>Escentials</span><span>Amaris</span><span>Sephora</span><span>Sasa</span><span>Watsons</span><span>Guardian</span><span>Unity</span>
-    </div>
-  </div>
-  <div class="wrap"><p class="fine">Retailer names are trademarks of their respective owners and are shown to indicate target retail channels.</p></div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="contact-bg" aria-hidden="true"></div>
+<section class="section contact" id="contact">
+  <div class="contact-art" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow r">Next steps</div>
-      <h2 class="r dl1" style="margin-top:24px">Ready to come <em>through the gate?</em></h2>
-      <p class="lede r dl2">Tell us about your brand and your expansion plans. We will come back with a proposal built around where you are today.</p>
-      <a class="mail r dl3" href="mailto:hello@haemun.com">hello@haemun.com</a>
+      <div class="label">Next steps</div>
+      <h2>Tell us where you want to sell.</h2>
+      <p class="lede">Send us your expansion plans. After a discovery meeting, we'll send a proposal with the stages, timeline and budget.</p>
+      <div class="actions">
+        <a href="mailto:hello@haemun.com?subject=Discovery%20meeting" class="btn btn-cta">Book a discovery meeting <span class="arr">→</span></a>
+        <a class="mail" href="mailto:hello@haemun.com">hello@haemun.com</a>
+      </div>
     </div>
-    <ol class="steps r dl2">
-      <li>Get in touch at hello@haemun.com</li>
-      <li>Schedule a discovery meeting with us</li>
+    <ol class="steps">
+      <li>Email hello@haemun.com</li>
+      <li>Meet us for a discovery meeting</li>
       <li>Share your expansion plans</li>
-      <li>Receive a tailored proposal from Haemun</li>
+      <li>Receive our proposal</li>
       <li>Approve the plan and budget</li>
-      <li>Start expanding.</li>
+      <li>Launch in Singapore</li>
     </ol>
   </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div><img class="foot-logo" src="assets/haemun-logo-full.svg" alt="Haemun Pte. Ltd."></div>
-      <div><h5>Company</h5><ul><li><a href="#approach">Approach</a></li><li><a href="#market">Market</a></li><li><a href="#method">Method</a></li></ul></div>
-      <div><h5>Work with us</h5><ul><li><a href="#services">Engagements</a></li><li><a href="#retail">Retail placement</a></li><li><a href="#contact">Discovery call</a></li></ul></div>
-      <div><h5>Contact</h5><ul><li><a href="mailto:hello@haemun.com">hello@haemun.com</a></li><li><a href="https://haemun.com">haemun.com</a></li><li>Singapore</li></ul></div>
+    <div class="foot">
+      <div><img src="assets/haemun-logo-full.svg" alt="Haemun Pte. Ltd."></div>
+      <div><h4>On this page</h4><ul><li><a href="#problem">Why full price</a></li><li><a href="#platform">The platform</a></li><li><a href="#market">Singapore</a></li><li><a href="#path">Path to retail</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hello@haemun.com">hello@haemun.com</a></li><li><a href="https://haemun.com">haemun.com</a></li><li>Singapore</li></ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="yr">2026</span> Haemun Pte. Ltd. All rights reserved.</span>
-      <span><span class="kr">해문</span> · Sea gate</span>
+      <span>© <span id="yr">2026</span> Haemun Pte. Ltd.</span>
+      <span><span class="kr" lang="ko">해문</span> means sea gate</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var nav=document.getElementById('nav');
-  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
-  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-
-  var t=document.getElementById('menuToggle');
+  var nav=document.getElementById('nav'),t=document.getElementById('menuToggle');
+  function solid(){nav.classList.toggle('solid',window.scrollY>40)}
+  solid();window.addEventListener('scroll',solid,{passive:true});
+  function close(){nav.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='Menu'}
   t.addEventListener('click',function(){var o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Close':'Menu'});
-  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='Menu'})});
-
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',close)});
   document.getElementById('yr').textContent=new Date().getFullYear();
-
-  function count(el){
-    var end=+el.dataset.count,sup=el.querySelector('sup').outerHTML,s=null;
-    function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1),e=1-Math.pow(1-p,3);el.innerHTML=Math.round(end*e)+sup;if(p<1)requestAnimationFrame(step)}
-    requestAnimationFrame(step);
-  }
-  function growChart(c){
-    c.querySelectorAll('.col i').forEach(function(i){var v=+i.dataset.h;i.style.height=((v-0.9)/(1.3-0.9)*100)+'%'});
-  }
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targets=document.querySelectorAll('.r,[data-count],#gmvChart,#track,#valueCard');
-  if(!('IntersectionObserver' in window)||reduce){
-    targets.forEach(function(el){el.classList.add('in');if(el.dataset.count)el.innerHTML=el.dataset.count+el.querySelector('sup').outerHTML;if(el.id==='gmvChart')growChart(el)});
-    return;
-  }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting)return;
-      var el=en.target;el.classList.add('in');
-      if(el.dataset.count)count(el);
-      if(el.id==='gmvChart')growChart(el);
-      io.unobserve(el);
-    });
-  },{threshold:.18,rootMargin:'0px 0px -40px 0px'});
-  targets.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
