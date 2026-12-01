@@ -65,7 +65,7 @@ h3{font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 18% 20%,rgba(112,142,217,.22),transparent 70%),radial-gradient(50% 40% at 85% 10%,rgba(210,42,32,.10),transparent 70%)}
 .hero-copy{padding-top:clamp(112px,15vh,150px);display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr;gap:clamp(24px,3vw,40px) clamp(32px,5vw,80px)}
 .hero-copy > div:first-child{grid-column:1;grid-row:1 / span 2;align-self:end}
-.hero-logo{grid-column:2;grid-row:1;justify-self:end;width:clamp(150px,13vw,200px);height:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.06),0 0 0 18px rgba(255,255,255,.03),0 30px 60px -20px rgba(0,0,0,.5)}
+.hero-logo{grid-column:2;grid-row:1;justify-self:end;align-self:start;width:clamp(260px,26vw,400px);height:auto}
 .hero-side{grid-column:2;grid-row:2;align-self:end}
 /* Home page: the hero carries the logo, so the header logo waits until the hero has scrolled away */
 .home .nav .brand{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .35s,transform .35s,visibility .35s}
@@ -218,7 +218,7 @@ footer a:hover{color:var(--sea);text-decoration:underline}
   .hero-copy,.problem-top,.retail-grid,.contact .wrap{grid-template-columns:1fr}
   .hero-copy{gap:20px;grid-template-rows:none}
   .hero-copy > div:first-child,.hero-logo,.hero-side{grid-column:1;grid-row:auto}
-  .hero-logo{order:-1;justify-self:start;width:88px;box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+  .hero-logo{order:-1;justify-self:start;width:220px}
   .rules{grid-template-columns:1fr;gap:28px}
   .foot{grid-template-columns:1fr 1fr}
   .foot > div:first-child{grid-column:1/-1}

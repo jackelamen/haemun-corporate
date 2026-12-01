@@ -12,6 +12,7 @@ Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deplo
 - `assets/og.jpg`: link-preview image (1200x630), drawn from the same sea-gate motif. Its URL in `index.html` is absolute; update it when the custom domain is live.
 - `assets/haemun-emblem.svg`: round emblem (nav, favicon).
 - `assets/haemun-logo-full.svg`: emblem, wordmark and legal name (footer).
+- `assets/haemun-logo-reversed.svg`: the same horizontal logo with a white wordmark and pale-blue legal name, cropped tight, for the dark hero.
 - `vercel.json`: clean URLs and long-term caching for `/assets`.
 
 ## Sea-gate motif
@@ -20,7 +21,7 @@ The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly 
 
 ## Header logo
 
-On the home page the round emblem sits large in the hero, so the header logo stays hidden until that emblem has scrolled up behind the header (`.home .nav.past`). On the inner pages the header logo is always visible.
+On the home page the horizontal logo sits large in the hero, so the header logo stays hidden until that logo has scrolled up behind the header (`.home .nav.past`). On the inner pages the header logo is always visible.
 
 ## Type
 
