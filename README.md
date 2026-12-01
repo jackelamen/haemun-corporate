@@ -16,7 +16,7 @@ Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deplo
 
 ## Sea-gate motif
 
-The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly in light blue so it reads as background like the waves. The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars,. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines, and the inner-page headers use the same wave rows, through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
+The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly in light blue so it reads as background like the waves. The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines, and the inner-page headers use the same wave rows, through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
 
 ## Header logo
 
