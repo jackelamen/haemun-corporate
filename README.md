@@ -1,10 +1,14 @@
 # Haemun corporate site
 
-Static one-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys every push to `main`.
+Static three-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys every push to `main`.
 
 ## Files
 
-- `index.html`: the whole page (HTML, CSS and a few lines of JS for the nav).
+- `index.html`: home page (`/`).
+- `about.html`: About Haemun (`/about`), adapted from the About page on haemun.com.
+- `letter.html`: letter from the CEO (`/letter`). The letter text is a placeholder and carries a "Draft for review" tag; replace both before launch.
+- `assets/site.css`: shared styles for all three pages.
+- `assets/jungwoo-song.jpg`: CEO portrait, shown in a circular crop.
 - `assets/og.jpg`: link-preview image (1200x630), drawn from the same sea-gate motif. Its URL in `index.html` is absolute; update it when the custom domain is live.
 - `assets/haemun-emblem.svg`: round emblem (nav, favicon).
 - `assets/haemun-logo-full.svg`: emblem, wordmark and legal name (footer).
@@ -12,7 +16,11 @@ Static one-page site for Haemun Pte. Ltd. There is no build step. Vercel deploys
 
 ## Sea-gate motif
 
-The hero visual is an inline SVG in `index.html` (`svg.seagate`). The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars, with a soft light at the horizon. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
+The hero visual is an inline SVG in `index.html` (`svg.seagate`), drawn faintly in light blue so it reads as background like the waves. The gate is line art taken from the logo vector: the roof outline and the 해문 letters come straight from `assets/haemun-emblem.svg`, with a signboard and two pillars added. It stands in wave lines that glow brighter between the pillars, with a soft light at the horizon. The viewBox is 4000 units wide and the SVG is sized by height, so the whole gate always shows and the waves run past both edges. The contact section reuses the outer wave lines, and the inner-page headers use the same wave rows, through `<use href="#sg-lines">`. The illustrated artwork from the sales deck is not used on the website.
+
+## Header logo
+
+On the home page the round emblem sits large in the hero, so the header logo stays hidden until the hero has scrolled out of view (`.home .nav.past`). On the inner pages the header logo is always visible.
 
 ## Type
 
